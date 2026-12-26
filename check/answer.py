@@ -87,7 +87,7 @@ def seed_of(line):  # FNV-1a
 
 
 def write(model, jobs, limit=110):
-    """jobs: (opening, seed). Each poem ends with the sentence that takes it past eight characters."""
+    """jobs: (opening, seed). Each poem ends with the sentence that takes it past eight characters, or after 110 characters."""
     opening, rolls = [model.ids(o) for o, _ in jobs], [dice(s) for _, s in jobs]
     poem, size, done, shortest = [""] * len(jobs), [0] * len(jobs), [False] * len(jobs), min(len(o) for o, _ in jobs)
 
@@ -98,6 +98,7 @@ def write(model, jobs, limit=110):
             odds = np.exp((logs - logs.max(1, keepdims=True)) / HEAT)
         out = []
         for i in range(len(jobs)):
+            done[i] = done[i] or t >= len(opening[i]) + limit
             if t < len(opening[i]) or done[i]:
                 out.append(opening[i][t] if t < len(opening[i]) else 0)
                 continue

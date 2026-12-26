@@ -3,7 +3,7 @@ const worker = new Worker("worker.js?2"), MARKS = /^[。，？！]$/;
 let gloss = { chars: {}, words: {} }, said = {}, awake = false, count = 0, now = null;
 const load = (url, keep) => fetch(url).then(r => r.json()).then(keep).catch(() => {}), glossary = Promise.all([load("gloss.json?3", g => gloss = g), load("said.json?2", s => said = s)]);
 
-// Our English for an answer: by hand if it is one that people are likely to get, by the rules in talk.js if not.
+// Our English for an answer: one by one if it is one that people are likely to get, by the rules in talk.js if not.
 const speak = poem => (said[poem] ?? toEnglish(poem)).replace(/'/g, "’").split("\n").filter(Boolean);
 
 // Asking
