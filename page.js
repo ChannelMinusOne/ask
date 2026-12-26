@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id), SITE = "https://channelminusone.github.io/ask/", PLAIN = matchMedia("(prefers-reduced-motion: reduce)"), NARROW = matchMedia("(max-width: 860px)"), TOUCH = matchMedia("(pointer: coarse)");
-const worker = new Worker("worker.js?2"), MARKS = /^[。，？！]$/;
+const worker = new Worker("worker.js?3"), MARKS = /^[。，？！]$/;
 let gloss = { chars: {}, words: {} }, said = {}, awake = false, count = 0, now = null;
 const load = (url, keep) => fetch(url).then(r => r.json()).then(keep).catch(() => {}), glossary = Promise.all([load("gloss.json?3", g => gloss = g), load("said.json?2", s => said = s)]);
 

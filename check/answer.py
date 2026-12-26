@@ -13,7 +13,7 @@ import numpy as np
 HERE = Path(__file__).parent
 V, N, COUNT, TRIES, HEAT = 384, 128, 638976, 8, .85
 MARK = re.compile(r"[。，？！\s]")
-CAUGHT = re.compile(r"(.{1,4})\1\1")  # the same thing three times in a row
+CAUGHT = re.compile(r"(.{1,4})\1\1|做愛")  # the same thing three times in a row, or "do" and "love" side by side, which is the word for sex
 
 
 class Daughter:

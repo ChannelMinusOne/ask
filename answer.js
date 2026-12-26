@@ -15,7 +15,8 @@ function attempt(model, opening, seed) {
   return poem.trim();
 }
 // Sometimes it gets caught on one word: 月兒。月兒。月兒。 An answer that says the same thing three times in a row is left out.
-const caught = poem => /(.{1,4})\1\1/u.test(poem.replace(/[。，？！\s]/g, ""));
+// So is one where 做 and 愛 happen to meet, "do" and "love". Together they are the word for sex, and it doesn't know that.
+const caught = poem => { const bare = poem.replace(/[。，？！\s]/g, ""); return /(.{1,4})\1\1/u.test(bare) || bare.includes("做愛"); };
 
 function answer(model, line, turn) {
   const opening = `~${line}\n`, first = seedOf(line) + turn * TRIES, all = [];

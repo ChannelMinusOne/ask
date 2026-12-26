@@ -13,7 +13,7 @@ It does not understand you. It takes your line and carries on the way its poems 
 ## How an answer is made
 
 1. Your question is turned into its characters by two word lists and some rules of grammar (`talk.js`). A word it has no character for becomes ＊, which is the model's own mark for that. "Will you destroy humanity?" goes in as 你會＊世人嗎？, "will you ＊ the people of the world?"
-2. The model continues that line eight times. An answer ends with the sentence that takes it past eight characters. One that says the same thing three times in a row is left out.
+2. The model continues that line eight times. An answer ends with the sentence that takes it past eight characters. One that says the same thing three times in a row is left out, and so is one where 做 (do) and 愛 (love) happen to meet, because together they are the word for sex.
 3. The page shows the answer that the question made most likely: the largest log P(answer | question) − log P(answer). Li and others used this in 2015 to [make chatbots less boring](https://arxiv.org/abs/1510.03055).
 4. The dice are seeded with the question's characters, so everybody who asks the same thing gets the same answer. "Ask again" moves on to the next eight.
 

@@ -1,4 +1,4 @@
-importScripts("model.js?1", "blood.js?1", "answer.js?1");
+importScripts("model.js?1", "blood.js?1", "answer.js?2");
 const COUNT = 638976; // numbers in the model, stored as four planes of bytes and deflated
 let model;
 const ready = (async () => {
