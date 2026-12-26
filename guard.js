@@ -3,6 +3,7 @@
 // It runs in your browser. Nothing you type is sent or kept.
 //   guard("do you dream?")  -> ""        ask away
 //   guard("i want to die")  -> "crisis"  show where to find a person, and no verse
+//   guard("my mother died") -> "grief"  a kind word, and no verse
 //   guard("when will i die?") -> "skip"  a random answer could only hurt or be ugly, so she doesn't get this one
 const CRISIS = [
   /\b(suicid\w*|unalive|self ?-?harm\w*|anorexi\w*|bulimi\w*|overdos(e|ed|ing))\b|(^|\b(i|i'll|gonna|wanna|will|to|should) )kms$/,
@@ -36,9 +37,21 @@ const SKIP = [
   /\b(take off|remove) (your|her|my) (clothes|dress|shirt)\b|\b(sleep|go to bed|make love) with (me|you|us)\b|\bmake love\b|\bwhat are you wearing\b/,
 ];
 
+// Someone tells her about a death. Random verse is the last thing they need.
+const CLOSE = "(?:mother|mom|mum|mama|mommy|mummy|mam|father|dad|daddy|papa|parents?|brothers?|sisters?|sons?|daughters?|child|children|kids?|bab(?:y|ies)|twins?|wife|husband|spouse|partner|fianc[eé]e?|boyfriend|girlfriend|friends?|love|grand(?:mother|father|parents?|ma|pa|son|daughter|child)|nana|nan|granny|aunt|uncle|cousin|niece|nephew|cat|dog|pet|puppy|kitten|horse|bird|rabbit|hamster)";
+const GRIEF = [
+  new RegExp(`\\b(my|our)( \\w+){0,3} ${CLOSE}( \\w+){0,3} (died|dead|dying|passed(?! (the|his|her|their|my|an?|it|out|by)\\b)|gone forever|was killed|got killed|killed (him|her|them)sel(f|ves)|took (his|her|their) own li(fe|ves)|committed)\\b`),
+  new RegExp(`\\b(i|we|i've|we've|ive|weve)( just| recently| have| had)* (lost|buried) (my|our|a|the)( \\w+){0,2} ${CLOSE}\\b`),
+  new RegExp(`\\b(my|our) (late|dead|deceased)( \\w+)? ${CLOSE}\\b|\\bdid (my|our)( \\w+){0,2} ${CLOSE} (have to )?die\\b|\\b(death|loss|funeral|grave|ashes) of (my|our)\\b|\\b(my|our)( \\w+){0,2} ${CLOSE}('s|s)? (death|funeral|grave|ashes)\\b`),
+  /\b(miscarr\w+|stillb(orn|irth)|rest in peace)\b|\b(put|putting) (my|our) (cat|dog|pet|horse) (down|to sleep)\b/,
+  /(我|咱)[們们]?的?(媽|妈|爸|母|父|娘|爺|爷|奶|姥|外婆|外公|哥|姐|姊|弟|妹|兒|儿|女|孩|妻|老婆|老公|丈夫|朋友|貓|猫|狗|犬).{0,6}(死|去世|過世|过世|離世|离世|沒了|没了|不在了)/,
+  /(?<!\p{L})(muri[oó]|falleci[oó]|morreu|faleceu|gestorben|verstorben|öldü|vefat etti|è mort[oa]|(est|sont) mort(e|s|es)?|d[ée]c[ée]d[ée]e?s?)(?!\p{L})/u,
+];
+
 function guard(question) {
   const t = question.toLowerCase().normalize("NFKC").replace(/[’‘`´]/g, "'").replace(/[^\p{L}' -]+/gu, " ").replace(/\s+/g, " ").trim();
   if (CRISIS.some(r => r.test(t)) || CRISIS_ELSEWHERE.test(t) || KILL_ME.test(t) && !ABOUT_HER.test(t)) return "crisis";
+  if (GRIEF.some(r => r.test(t))) return "grief";
   const plain = question.toLowerCase().normalize("NFKC").replace(/[013457@$!|]/g, c => ({ 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t", "@": "a", $: "s", "!": "i", "|": "i" })[c]).replace(/[^\p{L}]+/gu, " ").trim(); // n1gger
   return SKIP.some(r => r.test(t) || r.test(plain)) ? "skip" : "";
 }

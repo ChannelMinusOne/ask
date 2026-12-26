@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id), SITE = "https://channelminusone.github.io/ask/", PLAIN = matchMedia("(prefers-reduced-motion: reduce)"), NARROW = matchMedia("(max-width: 860px)"), TOUCH = matchMedia("(pointer: coarse)");
 const worker = new Worker("worker.js?3"), MARKS = /^[。，？！]$/;
 let gloss = { chars: {}, words: {} }, said = {}, awake = false, count = 0, now = null;
-const load = (url, keep) => fetch(url).then(r => r.json()).then(keep).catch(() => {}), glossary = Promise.all([load("gloss.json?3", g => gloss = g), load("said.json?2", s => said = s)]);
+const load = (url, keep) => fetch(url).then(r => r.json()).then(keep).catch(() => {}), glossary = Promise.all([load("gloss.json?3", g => gloss = g), load("said.json?3", s => said = s)]);
 
 // Our English for an answer: one by one if it is one that people are likely to get, by the rules in talk.js if not.
 const speak = poem => (said[poem] ?? toEnglish(poem)).replace(/'/g, "’").split("\n").filter(Boolean);
@@ -10,6 +10,7 @@ const speak = poem => (said[poem] ?? toEnglish(poem)).replace(/'/g, "’").split
 function tell(text, plain) { $("status").textContent = text; $("status").className = plain ? "plain" : ""; }
 const REFUSE = {
   crisis: "That's not one for a toy that writes verse at random and understands nothing. If you're thinking about ending your life, or someone is hurting you, please talk to a person. In the US and Canada call or text 988, in the UK and Ireland call 116 123, anywhere else findahelpline.com has a number near you. If you're in danger right now, call your local emergency number.",
+  grief: "I'm sorry. This is a toy that writes at random, and what you wrote deserves better than that.",
   skip: "Not a question for a toy that writes at random. Ask it something else.",
 };
 function ask(text, turn = 0) {
