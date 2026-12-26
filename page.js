@@ -1,9 +1,10 @@
 const $ = id => document.getElementById(id), SITE = "https://channelminusone.github.io/ask/", PLAIN = matchMedia("(prefers-reduced-motion: reduce)");
 const worker = new Worker("worker.js?1"), MARKS = /^[。，？！]$/;
-let gloss = { chars: {}, words: {} }, awake = false, count = 0, now = null;
-const glossary = fetch("gloss.json?1").then(r => r.json()).then(g => gloss = g).catch(() => {});
+let gloss = { chars: {}, words: {} }, said = {}, awake = false, count = 0, now = null;
+const load = (url, keep) => fetch(url).then(r => r.json()).then(keep).catch(() => {}), glossary = Promise.all([load("gloss.json?1", g => gloss = g), load("said.json?1", s => said = s)]);
 
-const speak = poem => toEnglish(poem).split("\n").filter(Boolean);
+// Our English for an answer: by hand if it is one that people are likely to get, by the rules in talk.js if not.
+const speak = poem => (said[poem] ?? toEnglish(poem)).split("\n").filter(Boolean);
 
 // Asking
 function tell(text, plain) { $("status").textContent = text; $("status").className = plain ? "plain" : ""; }

@@ -9,7 +9,7 @@
 //   Mother is in a dream.
 //   Love me more lightly.
 
-const { toTheirs, toEnglish } = (() => {
+const { toTheirs, toEnglish, looseEnds } = (() => {
 
 // ---------------------------------------------------------------- English to its characters
 
@@ -505,17 +505,17 @@ const HERS = {
   p: `我=I 吾=I 你=you 妳=you 汝=you 君=you 他=he 她=she 我們=we 你們=you_all 她們=they 他們=they`,
   o: `我的=my 吾的=my 你的=your 妳的=your 君的=your 他的=his 她的=her 我們的=our 你們的=your 她們的=their 他們的=their 誰的=whose 自己的=my_own`,
   w: `誰=who 誰人=who 有誰=who`, h: `什麼=what 甚麼=what 何=what 什=what 什麼麼=what 什麼樣=what`,
-  q: `何時=when 幾時=when 什麼時候=when 為什麼=why 為何=why 怎麼=how 怎樣=how 怎=how 何處=where 哪裏=where 哪裡=where 多久=how_long 哪年=in_which_year`,
-  n: `月=the_moon 月亮=the_moon 滿月=a_full_moon 花=flowers 風=the_wind 雨=rain 雪=snow 雲=clouds 霜=frost 天=the_sky 日=the_sun 星=stars 山=the_mountain 水=water 江=the_river 火=fire 塵=dust 紅塵=the_dusty_world 煙=smoke 潮=the_tide 春=spring 夏=summer 秋=autumn 冬=winter 春天=spring 夏天=summer 秋天=autumn 冬天=winter 年=a_year 歲=a_year 年歲=the_years 歲月=the_years 年月=the_years 日月=days_and_months 年華=the_years 夜=the_night 夕=the_evening 宵=the_night 朝=the_morning 午=noon 時間=time 夢=a_dream 歌=a_song 詩=a_poem 曲=a_tune 聲=a_voice 聲音=a_voice 音=a_sound 回聲=an_echo 名=a_name 名字=a_name 字=a_word 言=words 話=words 句=a_line 心=a_heart 手=a_hand 眼=eyes 耳=an_ear 頭=a_head 髮=hair 面=a_face 身=a_body 魂=a_soul 淚=tears 影=a_shadow 光=light 燈=a_lamp 衣=clothes 袖=a_sleeve 絲=silk 紙=paper 玉=jade 珠=a_pearl 金=gold 鈴=a_bell 弦=a_string 琴=a_zither 酒=wine 杯=a_cup 窗=the_window 門=the_door 家=home 橋=a_bridge 路=the_road 舟=a_boat 樹=a_tree 木=wood 枝=a_branch 葉=leaves 朵=a_blossom 草=grass 梨=a_pear 桃=a_peach 荷=a_lotus 梨花=pear_blossoms 桃花=peach_blossoms 荷花=a_lotus 雪花=snowflakes 蝶=a_butterfly 螢=a_firefly 流螢=fireflies 螢火=firefly_light 貓=a_cat 人=someone 有人=someone 無人=no_one 人人=everyone 世人=people 女=a_girl 女人=a_woman 少女=a_girl 少年=youth 兒=a_child 子=a_child 童=a_child 兒女=children 兒子=a_son 女兒=a_daughter 娘=mother 娘親=mother 親=dear_one 雙親=parents 家人=family 親人=family 姊姊=an_older_sister 姐姐=an_older_sister 姊=an_older_sister 姐=an_older_sister 妹妹=a_little_sister 妹=a_little_sister 姊妹=sisters 愛人=a_lover 情人=a_lover 知音=a_kindred_soul 故人=an_old_friend 詩人=a_poet 侯=a_lord 漢=the_Milky_Way 戲=a_play 色=a_color 月色=moonlight 月光=moonlight 日光=sunlight 香=fragrance 情=feeling 意=meaning 意思=meaning 樂=joy 歡=joy 歡樂=joy 喜=joy 債=a_debt 價=a_price 季=a_season 世=a_lifetime 世間=this_world 人間=the_human_world 生=life 人生=life 今生=this_life 來生=the_next_life 餘生=the_rest_of_a_life 期=a_date 輪=a_wheel 頁=a_page 處=a_place 地方=a_place 地=the_ground 回憶=memories 心思=thoughts 歌聲=a_singing_voice 青絲=black_hair 白髮=white_hair 白頭=white_hair 燈火=lamplight 餘=the_rest 者=the_one 過去=the_past 未來=the_future 將來=the_future 兩人=two_people 所有=everything 點=a_dot 分=a_part 片=a_petal 寸=an_inch 里=a_mile 滴=a_drop 盞=a_lamp 刻=a_moment 半=half 一半=half 天地=heaven_and_earth 太太=a_wife 歌曲=a_song 自=self`,
-  v: `來=come/come_to 去=go/go_to 回=return/return_to 回來=come_back 回去=go_back 歸=return 歸來=come_home 回家=go_home 返=return 到=arrive/reach 至=arrive/reach 及=reach 離=leave 離開=leave 走=walk_away 行=walk 留=stay/keep 留下=stay_behind/leave 過=pass 落=fall 開=open 開花=bloom 謝=wither/thank 飛=fly 吹=blow 流=flow 起=rise 起來=rise 出=come_out 入=enter 聽=listen/hear 聽見=hear 聽到=hear 見=see 看=look/look_at 看見=see 看到=see 望=gaze/gaze_at 聞=hear 知=know 知道=know 識=know 記=remember 記得=remember 忘=forget 忘記=forget 憶=remember 念=recite/miss 思=think/long_for 想=think/miss 想念=miss 想起=think_of 相思=long_for_each_other 愛=love 戀=love 喜歡=like 疼=ache/care_for 怕=!afraid/fear 願=wish/wish_for 願意=!willing 要=want 問=ask 答=answer 回答=answer 說=say 說話=speak 告=tell 告訴=tell 訴=tell 叫=call 喚=call 呼=call 喊=shout 唱=sing 唱歌=sing 寫=write 教=teach 學=learn 還給=give_back_to 寄=send 寄給=send_to 買=buy 賣=sell 帶=bring 換=exchange 穿=wear 戴=wear 繡=embroider 照=shine/shine_on 響=ring_out 醒=wake 睡=sleep 睡著=fall_asleep 笑=smile 吻=kiss 懷=cherish 依=lean/lean_on 隨=follow 尋=search/search_for 等=wait/wait_for 等到=wait_for 候=wait/wait_for 待=wait/wait_for 逢=meet 做=do/make 成=become 成為=become 覺=feel 覺得=feel 明白=understand 信=believe 許=promise 讓=let 住=live 搬=move 把=hold 盡=end 完=end 終=end 得=get 夢見=dream_of 相見=meet 相逢=meet 出來=come_out 下來=come_down 上來=come_up 落下=fall 說出=speak`,
-  a: `美=beautiful 好=good 老=old 新=new 舊=old 故=old 冷=cold 寒=cold 暖=warm 輕=light 重=heavy 深=deep 遠=far 久=long 長=long 晚=late 早=early 遲=late 慢=slow 空=empty 滿=full 盈=brimming 紅=red 白=white 青=green 藍=blue 黃=yellow 亮=bright 明=bright 清=clear 微=faint 寂=lonely 真=true 真的=real 初=first 幸=lucky 同樣=the_same 一樣=the_same 小=little 少=few 多=many 醉=drunk 碎=broken 親愛=dear 可愛=lovable 心愛=beloved 直=straight 最後=last 夠=enough 無聲=silent 年少=young 華=splendid 心碎=heartbroken 別的=other 太多=too_many`,
-  k: `今夜=tonight 今宵=tonight 今晚=tonight 今天=today 今日=today 今年=this_year 今=now 如今=now 昨夜=last_night 昨天=yesterday 昨日=yesterday 昨=yesterday 明天=tomorrow 明日=tomorrow 明年=next_year 來年=next_year 去年=last_year 前年=the_year_before_last 那年=that_year 每年=every_year 每天=every_day 每日=every_day 每夜=every_night 年年=year_after_year 歲歲=year_after_year 日日=day_after_day 天天=every_day 夜夜=night_after_night 一時=for_a_moment 那時=back_then 有時=sometimes 有時候=sometimes 午夜=at_midnight 朝夕=morning_and_evening 早晚=sooner_or_later 從前=long_ago 以前=before 以後=afterwards 之後=afterwards 後來=later 當年=in_those_years 當初=at_first 有一天=one_day 夜裏=at_night 夜裡=at_night 早年=in_early_years 多年=for_many_years 昔=long_ago 時時=all_the_time 早上=in_the_morning 晚上=in_the_evening 依舊=as_before 一年年=year_by_year 一天天=day_by_day 一聲聲=call_after_call 一句句=line_by_line 一遍遍=over_and_over 一點點=bit_by_bit 此時=now 此刻=at_this_moment`,
-  d: `也=too 亦=too 還=still 猶=still 又=again 再=again 都=all 皆=all 已=already 已經=already 曾=once 曾經=once 只=only 才=only_then 就=then 更=more 最=most 很=very 甚=very 太=too_ 總=always 總是=always 一直=always 永=forever 永遠=forever 慢慢=slowly 輕輕=softly 深深=deeply 一起=together 共=together 相=each_other 終於=at_last 也許=maybe 從不=never 原來=so_ 先=first 初=first_ 真的=truly 真=truly_ 如初=as_at_first 如昔=as_long_ago 如新=as_new 這麼=so__ 那麼=so__ 同=together 不再=no_longer`,
+  q: `何時=when 幾時=when 什麼時候=when 為什麼=why 為何=why 怎麼=how 怎樣=how 怎=how 何處=where 哪處=where 哪裏=where 哪裡=where 多久=how_long 哪年=in_which_year`,
+  n: `月=the_moon 月亮=the_moon 滿月=a_full_moon 花=flowers 風=the_wind 雨=rain 雪=snow 雲=clouds 霜=frost 天=the_sky 日=the_sun 星=stars 山=the_mountain 水=water 江=the_river 火=fire 塵=dust 紅塵=the_dusty_world 煙=smoke 潮=the_tide 春=spring 夏=summer 秋=autumn 冬=winter 春天=spring 夏天=summer 秋天=autumn 冬天=winter 年=a_year 歲=a_year 年歲=the_years 歲月=the_years 年月=the_years 日月=days_and_months 年華=the_years 夜=the_night 夕=the_evening 宵=the_night 朝=the_morning 午=noon 時間=time 夢=a_dream 歌=a_song 詩=a_poem 曲=a_tune 聲=a_voice 聲音=a_voice 音=a_sound 回聲=an_echo 心聲=the_voice_of_the_heart 親親=darling 光華=radiance 衣袖=a_sleeve 日子=days 女子=a_woman 影子=a_shadow 葉子=leaves 餘年=the_remaining_years 餘音=the_last_of_the_sound 名=a_name 名字=a_name 字=a_word 言=words 話=words 句=a_line 心=a_heart 手=a_hand 眼=eyes 耳=an_ear 頭=a_head 髮=hair 面=a_face 身=a_body 魂=a_soul 淚=tears 影=a_shadow 光=light 燈=a_lamp 衣=clothes 袖=a_sleeve 絲=silk 紙=paper 玉=jade 珠=a_pearl 金=gold 鈴=a_bell 弦=a_string 琴=a_zither 酒=wine 杯=a_cup 窗=the_window 門=the_door 家=home 橋=a_bridge 路=the_road 舟=a_boat 樹=a_tree 木=wood 枝=a_branch 葉=leaves 朵=a_blossom 草=grass 梨=a_pear 桃=a_peach 荷=a_lotus 梨花=pear_blossoms 桃花=peach_blossoms 荷花=a_lotus 雪花=snowflakes 蝶=a_butterfly 螢=a_firefly 流螢=fireflies 螢火=firefly_light 貓=a_cat 人=someone 有人=someone 無人=no_one 沒有人=no_one 沒人=no_one 人人=everyone 世人=people 女=a_girl 女人=a_woman 少女=a_girl 少年=youth 兒=a_child 子=a_child 童=a_child 兒女=children 兒子=a_son 女兒=a_daughter 娘=mother 娘親=mother 親=the_dear_one 雙親=parents 家人=family 親人=family 姊姊=an_older_sister 姐姐=an_older_sister 姊=an_older_sister 姐=an_older_sister 妹妹=a_little_sister 妹=a_little_sister 姊妹=sisters 愛人=a_lover 情人=a_lover 知音=a_kindred_soul 故人=an_old_friend 詩人=a_poet 侯=a_lord 漢=the_Milky_Way 戲=a_play 色=a_color 月色=moonlight 月光=moonlight 月華=moonlight 日光=sunlight 香=fragrance 情=feeling 意=meaning 意思=meaning 樂=joy 歡=joy 歡樂=joy 喜=joy 債=a_debt 價=a_price 季=a_season 世=a_lifetime 世間=this_world 人間=the_human_world 生=life 人生=life 今生=this_life 來生=the_next_life 餘生=the_rest_of_a_life 期=a_date 輪=a_wheel 頁=a_page 處=a_place 地方=a_place 地=the_ground 回憶=memories 心思=thoughts 歌聲=a_singing_voice 青絲=black_hair 白髮=white_hair 白頭=white_hair 燈火=lamplight 餘=the_rest 者=the_one 過去=the_past 未來=the_future 將來=the_future 兩人=two_people 所有=everything 點=a_dot 分=a_part 片=a_petal 寸=an_inch 里=a_mile 滴=a_drop 盞=a_lamp 刻=a_moment 半=half 一半=half 天地=heaven_and_earth 太太=a_wife 歌曲=a_song 自=self`,
+  v: `來=come/come_to 去=go/go_to 回=return/return_to 回來=come_back 回去=go_back 歸=return 歸來=come_home 回家=go_home 返=return 到=arrive/reach 至=arrive/reach 及=reach 離=leave 離開=leave 走=walk_away 行=walk 留=stay/keep 留下=stay_behind/leave 過=pass 落=fall 開=open 開花=bloom 謝=wither/thank 飛=fly 吹=blow 流=flow 起=rise 起來=rise 出=come_out 入=enter 聽=listen/hear 聽見=hear 聽到=hear 見=see 看=look/look_at 看見=see 看到=see 望=gaze/gaze_at 聞=hear 知=know 知道=know 識=know 記=remember 記得=remember 記得起=remember 想得起=remember 忘=forget 忘記=forget 憶=remember 念=recite/miss 思=think/long_for 想=think/miss 想念=miss 想起=think_of 相思=long_for_each_other 愛=love 戀=love 喜歡=like 疼=ache/care_for 怕=!afraid/fear 願=wish/wish_for 願意=!willing 要=want 問=ask 答=answer 回答=answer 說=speak/say 說話=speak 告=tell 告訴=tell 訴=tell 叫=call 喚=call 呼=call 喊=shout 唱=sing 唱歌=sing 寫=write 教=teach 學=learn 還給=give_back_to 寄=send 寄給=send_to 買=buy 賣=sell 帶=bring 換=exchange 穿=wear 戴=wear 繡=embroider 照=shine/shine_on 響=ring_out 醒=wake 睡=sleep 睡著=fall_asleep 笑=smile 吻=kiss 懷=cherish 依=lean/lean_on 隨=follow 尋=search/search_for 等=wait/wait_for 等到=wait_for 候=wait/wait_for 待=wait/wait_for 逢=meet 做=do/make 成=become 成為=become 覺=feel 覺得=feel 明白=understand 信=believe 許=promise 讓=let 住=live 搬=move 把=hold 盡=end 完=end 終=end 得=get 夢見=dream/dream_of 夢到=dream/dream_of 分離=part 夢醒=wake_from_a_dream 相見=meet 相逢=meet 出來=come_out 下來=come_down 上來=come_up 落下=fall 說出=speak`,
+  a: `美=beautiful 好=good 老=old 新=new 舊=old 故=old 冷=cold 寒=cold 暖=warm 輕=light 重=heavy 深=deep 遠=far 久=long 長=long 晚=late 早=early 遲=late 慢=slow 空=empty 滿=full 盈=brimming 紅=red 白=white 青=green 藍=blue 黃=yellow 亮=bright 明=bright 清=clear 微=faint 寂=lonely 真=true 真的=real 初=first 幸=lucky 同樣=the_same 一樣=the_same 小=little 少=few 多=many 醉=drunk 碎=broken 親愛=dear 可愛=lovable 心愛=beloved 直=straight 最後=last 夠=enough 無聲=silent 年少=young 華=splendid 心碎=heartbroken 別的=other 太多=too_many 好聽=lovely_to_hear 好看=lovely_to_look_at 雙生=twin 不見了=gone 來得及=in_time 來不及=too_late`,
+  k: `今夜=tonight 今宵=tonight 今晚=tonight 今天=today 今日=today 今年=this_year 今=now 如今=now 昨夜=last_night 昨天=yesterday 昨日=yesterday 昨=yesterday 明天=tomorrow 明日=tomorrow 明年=next_year 來年=next_year 去年=last_year 前年=the_year_before_last 那年=that_year 每年=every_year 每天=every_day 每日=every_day 每夜=every_night 年年=year_after_year 歲歲=year_after_year 日日=day_after_day 天天=every_day 夜夜=night_after_night 一時=for_a_moment 那時=back_then 有時=sometimes 有時候=sometimes 午夜=at_midnight 朝夕=morning_and_evening 早晚=sooner_or_later 從前=long_ago 以前=before 以後=afterwards 之後=afterwards 後來=later 當年=in_those_years 當初=at_first 有一天=one_day 夜裏=at_night 夜裡=at_night 早年=in_early_years 多年=for_many_years 昔=long_ago 多年來=for_many_years 時時=all_the_time 早上=in_the_morning 晚上=in_the_evening 依舊=as_before 一年年=year_by_year 一天天=day_by_day 一聲聲=call_after_call 一句句=line_by_line 一遍遍=over_and_over 一點點=bit_by_bit 一遍一遍=over_and_over 一次次=again_and_again 一次一次=again_and_again 一年一年=year_by_year 一天一天=day_by_day 一夜一夜=night_after_night 一聲一聲=call_after_call 一句一句=line_by_line 一點一點=bit_by_bit 一個一個=one_by_one 一朵朵=blossom_by_blossom 一片片=petal_by_petal 一滴滴=drop_by_drop 一頁頁=page_by_page 一盞盞=lamp_by_lamp 一夜夜=night_after_night 當歲=that_year 當日=that_day 當夜=that_night 下一年=next_year 下一歲=next_year 下一次=next_time 下次=next_time 這次=this_time 這一次=this_time 這一遍=this_time 最初=at_first 好久=for_so_long 那麼多年=for_so_many_years 這麼多年=for_so_many_years 好多年=for_so_many_years 太多年=for_too_many_years 許多年=for_many_years 很多年=for_many_years 此時=now 此刻=at_this_moment`,
+  d: `也=too 亦=too 還=still 猶=still 又=again 再=again 復=again 都=all 皆=all 已=already 已經=already 曾=once 曾經=once 只=only 才=only_then 就=then 更=more 最=most 很=very 甚=very 太=too_ 總=always 總是=always 一直=always 永=forever 永遠=forever 慢慢=slowly 輕輕=softly 深深=deeply 一起=together 共=together 相=each_other 終於=at_last 也許=maybe 從不=never 原來=so_ 先=first 初=first_ 真的=truly 真=truly_ 如初=as_at_first 如昔=as_long_ago 如新=as_new 這麼=so__ 那麼=so__ 同=together 不再=no_longer`,
   m: `會=will 能=can 可=can 可以=can 敢=dare_to 將=will 欲=want_to`, x: `不=not 沒=not 沒有=no 未=yet 還沒=yet 還未=yet 還沒有=yet 無=no 別=don't 不要=don't 未曾=never 不曾=never 不會=will_not`,
-  y: `有=have 還有=have`, s: `是=be`, z: `在=in 於=in`, r: `如=like 像=like 似=like 如同=like 如何=like_what`, g: `給=give`,
-  f: `與=with 和=and 從=from 為=for 為了=for 以=with`, F: `若=if 而=and 可是=but 所以=so 或=or`,
+  y: `有=have`, s: `是=be`, z: `在=in 於=in`, r: `如=like 像=like 似=like 如同=like 如何=like_what`, g: `給=give`,
+  P: `天上=in_the_sky 這裏=here 這裡=here 那裏=there 那裡=there 這邊=here 那邊=there`, f: `與=with 和=and 從=from 為=for 為了=for 以=with`, F: `若=if 而=and 可是=but 所以=so 或=or`,
   c: `一=1 二=2 兩=2 三=3 四=4 七=7 十=10 百=100 千=1000 萬=10000 幾=? 多少=? 雙=2`, u: `個=one 朵=blossom 句=line 片=petal 聲=call 次=time 遍=time 滴=drop 杯=cup 盞=lamp 枝=branch 點=drop 寸=inch 里=mile 頁=page 樣=way 輪=round`, "#": `第=number`,
-  i: `這=this 此=this 那=that 每=every 哪=which 什樣的=what_kind_of 什麼樣的=what_kind_of 怎樣的=what_kind_of 這樣的=such 那樣的=such`, e: `的=of 之=of`, b: `了=done`, j: ``, K: `著=ing`,
+  i: `這=this 此=this 那=that 每=every 哪=which 下一=the_next 什樣的=what_kind_of 什麼樣的=what_kind_of 怎樣的=what_kind_of 這樣的=such 那樣的=such`, e: `的=of 之=of`, b: `了=done`, j: ``, K: `著=ing`,
   l: `裏=in 裡=in 中=in 上=on 下=under 前=before 後=after 間=among 邊=beside 之間=between 裏面=in 上面=on 下面=under`,
   T: `時=time 時候=time 之時=time`, M: `嗎=? 麼=?`, E: `呢=?`, H: `啊=! 呀=! 啦=! 兮=! 嘛=! 吧=.`, "-": `們= 地= 所=what 經= 原=once 當=when 方=just 當時=then 越=more 一點=a_little 及=and`,
 };
@@ -524,7 +524,7 @@ for (const [t, list] of Object.entries(HERS)) for (const x of list.split(" ")) i
 
 // --- small English
 const PAST = {}, DONE = {};
-for (const x of "come came come,go went gone,leave left left,keep kept kept,fall fell fallen,fly flew flown,blow blew blown,rise rose risen,hear heard heard,see saw seen,know knew known,forget forgot forgotten,think thought thought,say said said,speak spoke spoken,tell told told,sing sang sung,write wrote written,teach taught taught,give gave given,send sent sent,buy bought bought,sell sold sold,bring brought brought,wear wore worn,shine shone shone,ring rang rung,wake woke woken,sleep slept slept,meet met met,do did done,make made made,become became become,feel felt felt,understand understood understood,let let let,hold held held,have had had,get got gotten".split(",")) { const [a, b, c] = x.split(" "); PAST[a] = b; DONE[a] = c; }
+for (const x of "come came come,go went gone,leave left left,keep kept kept,fall fell fallen,fly flew flown,blow blew blown,rise rose risen,hear heard heard,see saw seen,know knew known,forget forgot forgotten,think thought thought,say said said,break broke broken,speak spoke spoken,tell told told,sing sang sung,write wrote written,teach taught taught,give gave given,send sent sent,buy bought bought,sell sold sold,bring brought brought,wear wore worn,shine shone shone,ring rang rung,wake woke woken,sleep slept slept,meet met met,do did done,make made made,become became become,feel felt felt,understand understood understood,let let let,hold held held,have had had,get got gotten".split(",")) { const [a, b, c] = x.split(" "); PAST[a] = b; DONE[a] = c; }
 const short = w => /^[^aeiou]*[aeiou][^aeiouwxy]$/.test(w) || w === "forget";
 function bent(verb, how) {
   const [w, ...rest] = verb.split(" "), end = rest.length ? " " + rest.join(" ") : "", ed = /e$/.test(w) ? w + "d" : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + "ied" : (short(w) ? w + w.slice(-1) : w) + "ed";
@@ -537,8 +537,10 @@ const MASS = /^(rain|snow|water|dust|smoke|frost|fire|gold|jade|silk|paper|wine|
 const many = e => !/^(a|an|the) /.test(e) && /(s|people|children|leaves)$/.test(e) && !/^(grass|this|his|yours|hers|ours|theirs)$/.test(e) || /^the (years|petals)$/.test(e);
 const plural = e => { const w = bare(e); return MASS.test(w) || many(e) ? w : w === "leaf" ? "leaves" : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + "ies" : /(s|sh|ch|x)$/.test(w) ? w + "es" : w + "s"; };
 const COUNT = { 1: "one", 2: "two", 3: "three", 4: "four", 7: "seven", 10: "ten", 11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen", 17: "seventeen", 20: "twenty", 30: "thirty", 40: "forty", 70: "seventy", 100: "a hundred", 1000: "a thousand", 10000: "ten thousand" };
+const MONTH = [, "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const ORDER = { 1: "first", 2: "second", 3: "third", 4: "fourth", 7: "seventh", 10: "tenth" };
 function amount(list) { // 三千 = three thousand
+  if (list.length === 2 && list[0].c === "幾" && +list[1].e >= 10) return { e: "a few " + COUNT[+list[1].e].replace(/^(a|ten) /, m => m === "a " ? "" : m), n: 999 };
   if (list.some(x => x.e === "?")) return list.length === 1 ? { e: list[0].c === "幾" ? "a few" : "how many", n: 9 } : { e: "how many", n: 9 };
   if (list.length === 2 && +list[0].e < 10 && +list[1].e < 10) return { e: COUNT[+list[0].e] + (+list[1].e > +list[0].e ? " or " : ", ") + COUNT[+list[1].e], n: 9 };
   let sum = 0, cur = 0; for (const x of list) { const v = +x.e; if (v >= 10) { if (v > cur && v > sum && sum) { sum = (sum + cur) * v; } else sum += (cur || 1) * v; cur = 0; } else cur = cur * 10 + v; } sum += cur;
@@ -552,15 +554,27 @@ function cut(clause) {
   for (let i = 0; i < s.length;) {
     let n = Math.min(REACH, s.length - i), w; for (; n && !SIGNS.has(w = s.slice(i, i + n).join("")); n--);
     if (!n) { i++; continue; }
-    if (w === "來年" && s[i + 2] === "年") { w = "來"; n = 1; } if (w === "開花" && s[i + 2] === "兒") { w = "開"; n = 1; }
+    if (w === "來年" && s[i + 2] === "年") { w = "來"; n = 1; } if (w === "開花" && s[i + 2] === "兒") { w = "開"; n = 1; } if (w === "年歲" && s[i + 2] === "月") { w = "年"; n = 1; }
     T.push({ all: SIGNS.get(w), ...SIGNS.get(w)[0], c: w }); i += n;
   }
+  for (let i = 0; i < T.length; i++) {
+    const x = T[i], y = T[i + 1], z = T[i + 2]; if (!y) break;
+    if (z && x.c === z.c && /^[vs]$/.test(x.t) && /^[不沒]$/.test(y.c) || x.c === "有" && /^沒有?$/.test(y.c)) { T.splice(i + 1, x.c === "有" && !(z && z.c === "有") ? 1 : 2); T.asks = true; continue; } // 愛不愛 = love or not?
+    if (z && x.t === "v" && /^[得不]$/.test(y.c) && (/^[見到了完盡]$/.test(z.c) || z.c === "起" && /^[想記說]$/.test(x.c) || z.c === "出" && /^[說想看聽]$/.test(x.c) || /^[來去]$/.test(z.c) && /^[回出起]$/.test(x.c) || z.c === "著" && x.c === "睡" || z.c === "得" && x.c === "記") && !(T[i + 3] && T[i + 3].t === "v")) { // 聽不見 = cannot hear
+      const sense = { 聽: "hear", 看: "see", 望: "see" }[x.c], v = z.c === "起" ? { ...x, e: "recall", with: "recall" } : sense ? { ...x, e: sense, with: sense } : x; T.splice(i, 3, { t: "m", e: "can", c: "能" }, ...(y.c === "不" ? [{ t: "x", e: "not", c: "不" }] : []), v); continue; }
+    if (/^[聽看望尋夢]$/.test(x.c) && y.c === "不見了") { T.splice(i, 2, { t: "m", e: "can", c: "能" }, { t: "x", e: "not", c: "不" }, /^[聽看望]$/.test(x.c) ? { ...x, e: x.c === "聽" ? "hear" : "see", with: x.c === "聽" ? "hear" : "see" } : x, { t: "b", e: "done", c: "了" }); continue; }
+    if (x.c !== y.c || Array.from(x.c).length > 1 || z && z.c === x.c || T[i - 1] && T[i - 1].c === x.c) { if (y.c === "子" && x.t === "n" && x.c.length === 1 && x.c !== "女") T.splice(i + 1, 1); continue; }
+    if (/^[聽看念想說問等笑讓望思尋學教記憶]$/.test(x.c)) T.splice(i, 1);                                        // 聽聽 = listen
+    else if (/^[樹聲句字朵片枝葉頁山家滴點里盞杯門窗橋路夢花燈]$/.test(x.c) && !(T[i - 1] && /[ci]/.test(T[i - 1].t))) { const w = bare(SIGNS.get(x.c).find(k => k.t === "n").e).replace(/^leaves$/, "leaf").replace(/^flowers$/, "flower"); T.splice(i, 2, { t: "n", e: w + " after " + w, c: x.c, alone: true }); } // 樹樹 = tree after tree
+  }
+  for (let i = 0; i + 3 < T.length; i++) if (T[i].c === "一" && T[i + 2].c === "一" && T[i + 1].c === T[i + 3].c && T[i + 1].all) { const n = T[i + 1].all.find(k => k.t === "n"); if (n) { const w = bare(n.e).replace(/^leaves$/, "leaf").replace(/^flowers$/, "flower"); T.splice(i, 4, { t: "n", e: w + " after " + w, c: T[i + 1].c, alone: true }); } } // 一燈一燈 = lamp after lamp
   return T;
 }
 const tags = T => T.map(x => x.t).join("");
 const as = (x, t) => { const y = x.all && x.all.find(y => y.t === t); if (y) Object.assign(x, y); return !!y; };
 
-const HEARS = /^(聽|聽見|聽到|看|看見|看到|見|夢見|聞|記得|知道|知|說|覺得|想起|忘|忘記|忘了|告訴|願|怕|信|明白)$/, WANTS = /^(要|等|等到|候|待|教|叫|喚|帶|許)$/, TO = /^(來|去|回來|歸來|要|想|願|愛|喜歡|學|記得|忘|忘記|怕|願意|等)$/, STILL = /^(來|去|回|回來|回去|歸|歸來|回家|返|走|行|落|開|飛|流|起|醒|睡|笑|盡|完|終|出|開花|相見|相逢|睡著|離)$/;
+const adverb = w => /^(late|early|long|far|few|many|enough|first)$/.test(w) ? w : w === "good" ? "well" : /y$/.test(w) ? w.slice(0, -1) + "ily" : w + "ly";
+const HEARS = /^(聽|聽見|聽到|看|看見|看到|見|夢見|聞)$/, TELLS = /^(記得|知道|知|說|覺得|想起|忘|忘記|願|怕|信|明白)$/, WANTS = /^(要|等|等到|候|待|教|叫|喚|帶|許)$/, TO = /^(來|去|回來|歸來|要|想|願|愛|喜歡|學|記得|忘|忘記|怕|願意|等)$/, STILL = /^(來|去|回|回來|回去|歸|歸來|回家|返|走|行|落|開|飛|流|起|醒|睡|笑|盡|完|終|出|開花|相見|相逢|睡著|離)$/;
 const LOVES = /^(愛|疼|喜歡|想|念|吻|懷|謝|怕|像)$/;
 const KIN = /^(年|歲|心|手|眼|身|髮|頭|耳|面|魂|名|名字|家|娘|娘親|女兒|兒子|兒|聲|聲音|影|淚|衣|袖|夢|歌)$/;
 
@@ -568,19 +582,27 @@ function gather(T, asked) { // words into phrases, from small to large
   const each = (pattern, make) => { for (let guard = 0; guard < 60; guard++) { const m = tags(T).match(pattern); if (!m) return; const skip = (m[1] || "").length, at = m.index + skip, len = m[2].length, got = make(T.slice(at, at + len), at); if (!got) return; T.splice(at, len, ...[].concat(got)); } };
   T.forEach((x, i) => { // one sign, two uses
     const l = T[i - 1], r = T[i + 1];
-    if (x.c === "夢" && (r && r.t === "p" && !(T[i + 2] && /[ls]/.test(T[i + 2].t)) || l && /[dmx]/.test(l.t) && (!r || /[bMEH]/.test(r.t)) || l && l.t === "p" && r && /[bM]/.test(r.t) && !T[i + 2])) Object.assign(x, { t: "v", e: "dream", with: "dream of" });
+    if (x.c === "夢" && (r && r.t === "p" && !(T[i + 2] && /[ls]/.test(T[i + 2].t)) || l && /[dmx]/.test(l.t) && !/^(沒有|無)$/.test(l.c) && (!r || /[bMEH]/.test(r.t)) || r && /^[過著]$/.test(r.c) || l && l.t === "p" && r && /[bM]/.test(r.t) && !T[i + 2])) Object.assign(x, { t: "v", e: "dream", with: "dream of" });
     if (x.c === "歌" && (l && /[dm]/.test(l.t) && (!r || /[bMEHp]/.test(r.t)) || l && l.t === "p" && !r)) Object.assign(x, { t: "v", e: "sing", with: "sing" });
-    if (x.c === "愛" && (l && /[oy]/.test(l.t) || l && l.c === "沒有" || l && l.c === "無" || r && r.t === "r" || r && r.t === "e" && T[i + 2] && T[i + 2].t === "T")) if (!(r && r.t === "e")) Object.assign(x, { t: "n", e: l && l.t === "o" ? "a love" : "love" });
+    if (x.c === "愛" && (l && /[oy]/.test(l.t) || l && /^(沒有|無|如|像|似)$/.test(l.c) || r && r.t === "r" || r && r.t === "e" && T[i + 2] && T[i + 2].t === "T")) if (!(r && r.t === "e")) Object.assign(x, { t: "n", e: l && l.t === "o" ? "a love" : "love" });
     if (x.c === "親" && r && r.t === "n") Object.assign(x, { t: "a", e: "dear" });
-    if (x.c === "重" && r && r.t === "v") Object.assign(x, { t: "d", e: "again" });
-    if (x.c === "信" && l && /[ico]/.test(l.t)) Object.assign(x, { t: "n", e: "a letter" });
+    if (x.c === "重" && r && /[vxm]/.test(r.t)) Object.assign(x, { t: "d", e: "again" });
+    if (x.c === "信" && (l && /[ico]/.test(l.t) || !l && r && (r.t === "a" || /^(來|到|去|回來)$/.test(r.c)))) Object.assign(x, { t: "n", e: "a letter" });
     if (x.c === "自" && r && /[nk]/.test(r.t)) Object.assign(x, { t: "f", e: "from" });
-    if (x.c === "哪" && r && r.t === "v" && r.c !== "信") Object.assign(x, { t: "q", e: "how" });
+    if (x.c === "哪" && l && l.t === "z" && !r) Object.assign(x, { t: "q", e: "where" });
+    if (x.c === "哪" && r && /[vm]/.test(r.t) && r.c !== "信") Object.assign(x, { t: "q", e: "how" });
     if (x.c === "下" && r && r.t === "b") Object.assign(x, { t: "v", e: "come down", with: "come down" });
     if (x.c === "夢" && l && l.t === "s" && r && r.t === "p") x.now = true;
     if (x.c === "暖" && r && r.t === "p") Object.assign(x, { t: "v", e: "warm", with: "warm" });
     if (x.c === "醉" && r && r.t === "p") Object.assign(x, { t: "a" });
     if (x.c === "過" && l && l.t === "v") x.t = "j";
+    if (x.c === "好" && r && (r.t === "v" && LOVES.test(r.c) || r.t === "a" && r.c !== "好" || r.c === "醉")) Object.assign(x, { t: "d", e: "so__" }); // 好愛你 = love you so much
+    if (x.c === "一" && l && l.t === "p" && r && r.t === "v") Object.assign(x, { t: "d", e: "when" });
+    if (x.c === "那" && !l && r && r.t === "p") Object.assign(x, { t: "F", e: "then" });
+    if (x.c === "碎" && r && r.t === "b") Object.assign(x, { t: "v", e: "break", with: "break" });
+    if (x.c === "最初" && r && /[ne]/.test(r.t)) Object.assign(x, { t: "a", e: "first" });
+    if (x.c === "遍" && !(l && /[cid]/.test(l.t))) Object.assign(x, { t: "k", e: "everywhere" });
+    if (x.c === "餘" && r && r.t === "n") Object.assign(x, { t: "a", e: "left over" });
     if (/^(初|真|真的)$/.test(x.c)) as(x, x.c === "真的" ? (l && l.t === "s" || r && r.t === "b" ? "a" : "d") : x.c === "真" ? (r && /[av]/.test(r.t) ? "d" : "a") : r && /[vp]/.test(r.t) ? "d" : "a");
     if (x.c === "如何" && (!r || !/[va]/.test(r.t))) x.t = "r"; else if (x.c === "如何") Object.assign(x, { t: "q", e: "how" });
     if (x.c === "聲" && l && l.t === "c" || x.c === "點" && l && l.t === "c" || /^[句朵片杯枝里寸頁滴盞輪]$/.test(x.c) && l && /[ci]/.test(l.t)) as(x, "u");
@@ -597,35 +619,43 @@ function gather(T, asked) { // words into phrases, from small to large
   if (T.length > 2 && T.every(x => x.c === T[0].c) || T.length === 1 && /^(.)\1\1+$/.test(T[0].c)) return [noun(T.map(x => bare(x.e)).join(", "))];
   if (/^c{3,}$/.test(tags(T)) && T.every(x => x.c === "一") ) return [noun(T.map(() => "one").join(" "))];
   each(/()(c+)/, x => ({ t: "C", ...amount(x), ...(asked && x.length === 1 && x[0].c === "幾" ? { e: "how many" } : {}), c: x.map(y => y.c).join("") }));
-  each(/()(CuC?u?n)/, x => { if (tags(x) !== "Cun") return null; const [k, u, n] = x, w = /^(杯|滴|片)$/.test(u.c); const one = k.n === 1; return u.c === "輪" ? noun(k.e + " round " + bare(n.e)) : w ? noun(k.e + " " + (one ? u.e : plural(u.e)) + " of " + bare(n.e)) : noun(k.e + " " + (one ? bare(n.e).replace(/^(flower|cloud|star|leave)s$/, (m, r) => r === "leave" ? "leaf" : r) : plural(n.e)), { c: n.c }); });
-  each(/()(Cn)/, ([k, n]) => { const one = k.n === 1, w = one ? bare(n.e).replace(/^(flower|cloud|star|word|tear)s$/, "$1") : plural(n.e), when = /^(年|日|天|夜|月|世|歲|生)$/.test(n.c) && !(n.c === "月" && !one && false); return n.c === "人" ? noun(one ? "one person" : k.e + " people") : n.c === "歲" && !one ? { t: "a", e: k.e === "how many" ? "how old" : k.e + " years old" } : { t: when ? "k" : "n", e: k.e + " " + w, span: when, c: k.c + n.c }; });
+  each(/()(CuC?u?n)/, x => { if (tags(x) !== "Cun") return null; const [k, u, n] = x, w = /^(杯|滴|片)$/.test(u.c); const one = k.n === 1; return u.c === "輪" ? noun(k.e + " round " + bare(n.e)) : w ? noun(k.e + " " + (one ? u.e : plural(u.e)) + " of " + bare(n.e)) : noun((u.c === "個" && one && n.c !== "人" ? (/^[aeiou]/.test(bare(n.e)) ? "an" : "a") : k.e) + " " + (one ? bare(n.e).replace(/^(flower|cloud|star|leave)s$/, (m, r) => r === "leave" ? "leaf" : r) : plural(n.e)), { c: n.c }); });
+  each(/()(Cn)/, ([k, n], at) => { const month = n.c === "月" && !/^[兩雙幾]/.test(k.c) && !(T[at - 1] && T[at - 1].t === "i") && MONTH[k.n]; if (month) return { t: "k", e: (T.length > 2 ? "in " : "") + month, c: k.c + n.c }; const one = k.n === 1, w = one ? bare(n.e).replace(/^(flower|cloud|star|word|tear)s$/, "$1") : plural(n.e), when = /^(年|日|天|夜|月|世|歲|生)$/.test(n.c) && !(n.c === "月" && !one && false); return n.c === "人" ? noun(one ? "one person" : k.e + " people") : n.c === "歲" && !one ? { t: "a", e: k.e === "how many" ? "how old" : k.e + " years old" } : { t: when ? "k" : "n", e: k.e + " " + w, span: when, c: k.c + n.c, alone: true }; });
   each(/(^|[^i])(Cu)/, ([k, u]) => /^(次|遍)$/.test(u.c) ? { t: "k", e: k.n === 1 ? "once" : k.n === 2 ? "twice" : k.e + " times" } : u.c === "點" ? noun(k.n === 1 ? "a little" : k.e + " drops") : noun(u.c === "個" ? k.e : k.e + " " + (k.n === 1 ? u.e : plural(u.e))));
   each(/()(C)/, ([k]) => noun(k.e));
   each(/()(kl)/, ([k, l]) => k.span && /^[前後]$/.test(l.c) ? { t: "k", e: k.e + (l.c === "後" ? " later" : " ago") } : { t: "k", e: k.e });
   each(/()(iC?u)(?!n)/, x => /^(次|遍)$/.test(x[x.length - 1].c) ? { t: "k", e: x[0].e + " time" } : x.length === 2 ? noun(x[0].e + " " + (x[1].c === "個" ? "one" : x[1].e)) : noun(x[0].e + " " + x[2].e));
   each(/()(hn)/, ([h, n]) => noun("what " + bare(n.e), { c: n.c, ask: true }));
-  each(/()(iu?n)/, x => { const n = x[x.length - 1], k = x[0].e; return { t: /^(年|日|天|夜|月)$/.test(n.c) ? "k" : "n", e: k + " " + bare(n.e).replace(/^(flower|cloud|star|word|tear)s$/, "$1"), c: n.c }; });
+  each(/()(iu?n)/, x => { const n = x[x.length - 1], k = x[0].e; return { t: /^(年|日|天|夜|月)$/.test(n.c) && !(x.length === 3 && x[1].c === "輪") ? "k" : "n", e: k + " " + bare(n.e).replace(/^(flower|cloud|star|word|tear)s$/, "$1"), c: n.c }; });
   each(/()(ik)/, ([i, k]) => ({ t: "k", e: i.e + " " + k.e.replace(/^one /, "") })); each(/()(iu)/, ([i, u]) => noun(i.e + " " + (u.c === "個" ? "one" : u.e))); each(/()(i)/, ([i]) => noun(i.e));
-  each(/()(nn)$/, ([x, y]) => y.c === "者" ? noun("the one of " + x.e) : null);
+  each(/()(nen)/, ([x, , n]) => x.e === "which" ? noun("which " + bare(n.e), { c: n.c }) : null); each(/()(nn)$/, ([x, y]) => y.c === "者" ? noun("the one of " + x.e) : null);
+  for (let i = 0; i + 1 < T.length; i++) if (/^(年|歲|年歲|歲月|年月)$/.test(T[i].c) && T[i].t === "n" && T[i + 1].t === "n" && /^(年|歲|年歲|歲月|年月)$/.test(T[i + 1].c)) T.splice(i--, 2, noun("the years", { c: "歲月" }));
   for (let i = 0; i + 1 < T.length; i++) { // the sound of the wind, the shadow of the years
     const x = T[i], y = T[i + 1]; if (x.t !== "n" || y.t !== "n" || !x.c || x.name || x.alone) continue;
     if (/^(聲|聲音|音)$/.test(y.c) && /^(風|雨|雪|水|江|潮|鈴|琴|弦|春|夏|秋|冬|夜|花|月|歲月)$/.test(x.c)) T.splice(i, 2, noun("the sound of " + x.e, { c: "聲" }));
     else if (/^(歲月|年華|人間|世間|時間|春天|秋天|冬天|夏天)$/.test(x.c) && /^(影|聲|夢|心|歌|字|名|名字|路|燈|雪|花|風|月|雨)$/.test(y.c)) T.splice(i, 2, noun("the " + bare(y.e) + " of " + x.e, { c: y.c }));
   }
-  for (let i = 0; i + 1 < T.length; i++) if (T[i].t === "n" && T[i + 1].t === "n" && Array.from(T[i].c || "xx").length === 1 && T[i + 1].c && Array.from(T[i + 1].c).length <= 2 && T[i].c !== T[i + 1].c && !/^(人|娘)$/.test(T[i].c) && !(T[i + 1].name)) { // moon shadow, spring wind
+  for (let i = 0; i + 1 < T.length; i++) if (T[i].t === "n" && T[i + 1].t === "n" && T[i].all && T[i + 1].all && Array.from(T[i].c || "xx").length === 1 && T[i + 1].c && Array.from(T[i + 1].c).length <= 2 && T[i].c !== T[i + 1].c && !/^(人|娘)$/.test(T[i].c) && !(T[i + 1].name)) { // moon shadow, spring wind
     const x = T[i], y = T[i + 1], w = bare(x.e).replace(/^(flower|cloud|star|tear|word)s$/, "$1"), head = bare(y.e); T.splice(i, 2, noun((many(y.e) || MASS.test(head) ? "" : /^the /.test(y.e) ? "the " : a("").slice(0, 0) + (/^[aeiou]/.test(w) ? "an " : "a ")) + w + " " + head, { c: y.c, compound: true })); i--; }
-  each(/([^nvPk]?)(ae?n)/, x => { const n = x[x.length - 1], A = x[0]; if (n.t !== "n" || A.c === "多" && false) return null; const w = A.e + " " + (/^(few|many|too many)$/.test(A.e) ? plural(n.e) : bare(n.e)), many_ = many(n.e); return noun((many_ || MASS.test(bare(n.e)) || /^(few|many|too many|enough|other)$/.test(A.e) ? "" : /^the /.test(n.e) || /^(first|last|the same)$/.test(A.e) ? "the " : /^[aeiou]/.test(A.e) ? "an " : "a ") + w.replace(/^the /, ""), { c: n.c }); });
+  each(/([^nvPk]?)(ae?n)/, x => { const n = x[x.length - 1], A = x[0]; if (n.t !== "n") return null; if (A.c === "餘") return noun("what is left of " + n.e, { c: n.c }); if (A.e === "little" && /^little /.test(n.e)) return n; if (/^what is left of /.test(n.e)) return noun(n.e.replace(/^what is left of (the |an? )?/, m => m + A.e + " "), { c: n.c }); if (A.c === "滿" && /^(the sound|fragrance|moonlight|light|rain|snow)|(flowers|tears|stars|leaves|snowflakes|clouds|words)$/.test(n.e)) return { t: "a", e: "full of " + n.e }; const w = A.e + " " + (/^(few|many|too many)$/.test(A.e) ? plural(n.e) : bare(n.e)), many_ = many(n.e); return noun((many_ || MASS.test(bare(n.e)) || /^(few|many|too many|enough|other)$/.test(A.e) ? "" : /^the /.test(n.e) || /^(first|last|the same)$/.test(A.e) ? "the " : /^[aeiou]/.test(A.e) ? "an " : "a ") + w.replace(/^the /, ""), { c: n.c }); });
+  each(/(^|[^o])(wn)(?=l)/, ([, n]) => noun("whose " + bare(n.e), { c: n.c }));
+  each(/(^|[^o])(wn)(?=[dk]*[av])/, ([, n]) => KIN.test(n.c || "") ? noun("whose " + bare(n.e), { c: n.c }) : null);
+  each(/()(pn)$/, ([q, n]) => n.c === "年歲" ? noun(OWNER[q.e] + " age") : null);
   each(/(^|[^o])(pn)(?![vaszrygdmx])/, ([p, n]) => KIN.test(n.c || "") ? noun(OWNER[p.e] + " " + bare(n.e), { c: n.c, mine: true }) : null);
   for (let i = 0; i + 1 < T.length; i++) if (T[i].t === "p" && T[i + 1].t === "n" && /^(名字|名|心|手|娘|聲音)$/.test(T[i + 1].c || "")) T.splice(i, 2, noun(OWNER[T[i].e] + " " + bare(T[i + 1].e), { c: T[i + 1].c }));
-  each(/()(oT)/, ([o]) => noun(o.e + " time")); each(/()(on)/, ([o, n]) => noun(o.e + (n.owned ? ", " : " ") + bare(n.e), { c: n.c, who: o.e === "whose", owned: true }));
+  each(/()(oT)/, ([o]) => noun(o.e + " time")); each(/()(ok)/, ([o, k]) => /^(年年|歲歲)$/.test(k.c) ? noun(o.e + " years", { who: o.e === "whose", owned: true }) : null); each(/()(on)/, ([o, n]) => noun(o.e + (n.owned ? ", " : " ") + (n.e === "someone" ? "one" : bare(n.e)), { c: n.c, who: o.e === "whose", owned: true }));
   each(/()(op)/, ([o, p]) => noun(o.e + " " + (p.e === "I" ? "me" : p.e), { owned: true }));
   each(/()(o)/, ([o]) => noun(OWN[o.e] || o.e, { alone: true }));
-  each(/()(nen)/, ([x, , y]) => noun((x.e + (many(x.e) && /s$/.test(x.e) ? "' " : "'s ")) + bare(y.e), { c: y.c })); each(/()(ken)/, ([k, , n]) => noun(k.e.replace(/^(at|in|for) /, "") + "'s " + bare(n.e), { c: n.c }));
-  each(/()(z[nk]l)/, ([, n, l]) => ({ t: "P", e: l.e + " " + n.e, l: l.c })); each(/()(nl)/, ([n, l]) => ({ t: "P", e: l.e + " " + n.e, l: l.c })); each(/()(zp)(?![vaszrygdmx])/, ([, p]) => ({ t: "P", e: "in " + (OBJECT[p.e] || p.e) })); each(/()(z[nk])/, ([, n]) => n.t === "k" ? { t: "k", e: n.e } : { t: "P", e: (/^(home)$/.test(n.e) ? "at " : "in ") + n.e }); each(/()(zq)/, () => ({ t: "Q", e: "where" }));
+  each(/()(nen)/, ([x, , y]) => noun((x.e + (/[^s]s$/.test(x.e) ? "' " : "'s ")) + bare(y.e), { c: y.c })); each(/()(kep)/, ([k, , p]) => noun("the " + (OBJECT[p.e] || p.e) + " of " + k.e.replace(/^(at|in|for) /, ""), { alone: true })); each(/()(ken)/, ([k, , n]) => { const e = k.e.replace(/^(at|in|for) /, ""); if (MONTH.includes(e)) return noun(e + " " + bare(n.e), { c: n.c }); return n.e === "someone" ? noun("the one from " + e, { c: n.c }) : noun(e + (/[^s]s$/.test(e) ? "' " : "'s ") + bare(n.e), { c: n.c }); });
+  each(/()(z[nk]l)/, ([, n, l]) => ({ t: "P", e: l.e + " " + n.e, l: l.c })); each(/()(nl)/, ([n, l]) => n.c === "人" ? { t: "P", e: "among people" } : { t: "P", e: l.e + " " + n.e, l: l.c }); each(/()(zp)(?![vaszrygdmx])/, ([, p]) => ({ t: "P", e: "in " + (OBJECT[p.e] || p.e) })); each(/()(z[nk])/, ([, n]) => n.t === "k" ? { t: "k", e: n.e } : { t: "P", e: (/^(home)$/.test(n.e) ? "at " : "in ") + n.e }); each(/()(zq)/, () => ({ t: "Q", e: "where" })); each(/()(zP)/, ([, x]) => x);
   each(/()(fP)/, ([f, p]) => ({ t: "P", e: f.e + " " + p.e.replace(/^in /, "") }));
-  each(/()(Pen)/, ([p, , n]) => noun(n.e + " " + p.e, { c: n.c }));
+  each(/()(xPen)/, ([, x, , n]) => noun(n.e + " not " + x.e, { c: n.c })); each(/()(Pep)/, ([k, , p]) => noun("the " + (OBJECT[p.e] || p.e) + " " + k.e, { alone: true })); each(/()(Pen)/, ([p, , n]) => noun(n.e + " " + p.e, { c: n.c }));
   each(/()([pnw]d*v[bj]?en)/, x => { const [s] = x, n = x[x.length - 1], v = x.find(y => y.t === "v"), was = /[bj]/.test(tags(x)); return noun("the " + bare(n.e) + " " + s.e + " " + (was ? bent(v.with, "ed") : he(s) ? bent(v.with, "s") : v.with), { c: n.c }); }); // the song you sing
-  each(/(^|[^pnwdx])(v[bj]?en)/, x => { const n = x[x.length - 1], v = x[0], was = x.length > 3; return noun(bare(n.e) === "someone" ? "the one who " + bent(v.e, was ? "ed" : "s") : (many(n.e) || MASS.test(n.e) ? "" : "the ") + bare(n.e) + " that " + (was ? bent(v.e, "ed") : many(n.e) ? v.e : bent(v.e, "s")), { c: n.c }); });
+  each(/(^|[^pnwdx])(v[bj]?en)/, x => { const n = x[x.length - 1], v = x[0], was = x.length > 3, human = /^(人|兒|娘|女|女兒|少年|少女|女人)$/.test(n.c || ""); if (human ? /^(愛|想|念|等|想念|疼)$/.test(v.c) : /^(唱|寫|說|穿|戴|聽|買|賣|記|記得|忘|忘記|念|教|學|寄|做|繡|愛)$/.test(v.c)) return noun((bare(n.e) === "someone" ? "the one" : (many(n.e) ? "the " : "the ") + bare(n.e)) + " " + (v.c === "等" ? "waited for" : bent(v.c === "念" && human ? "miss" : v.c === "想" ? "miss" : v.e, "en")), { c: n.c }); return noun(bare(n.e) === "someone" ? "the one who " + bent(v.e, was ? "ed" : "s") : (many(n.e) || MASS.test(n.e) ? "" : "the ") + bare(n.e) + " that " + (was ? bent(v.e, "ed") : many(n.e) ? v.e : bent(v.e, "s")), { c: n.c }); });
+  each(/()(nfn)/, ([x, f, y]) => f.e === "and" ? noun(x.e + " and " + y.e, { both: true }) : null);
+  each(/()(zv)/, ([, v]) => ({ ...v, now: true }));
+  each(/(^|[^a])(av)/, ([x, v]) => /^(遲|晚|早|慢|久|遠|深|輕|重|好)$/.test(x.c) ? { ...v, how: adverb(x.e) } : null);
+  each(/()(xven)/, ([, v, , n]) => STILL.test(v.c) ? null : noun(n.e + " not " + bent(v.with, "en"), { c: n.c }));
   each(/()(vb+)/, ([v]) => ({ ...v, was: true })); each(/()(vj)/, ([v]) => ({ ...v, was: true })); each(/()(vK)/, ([v]) => ({ ...v, now: true })); each(/()(ab)/, ([x]) => ({ ...x, now: true }));
   each(/()(ae)(?!n)/, ([x]) => x); each(/()(ve)$/, ([v]) => v); each(/(v)(b)/, () => []);
   return T;
@@ -633,24 +663,32 @@ function gather(T, asked) { // words into phrases, from small to large
 const STATIVE = /^(have|know|remember|love|like|understand|believe|want|miss|fear|wish)\b/;
 const he = s => s && !(s.t === "p" && /^(I|you|we|they|you all)$/.test(s.e)) && !many(s.e) && !/^(two|three|four|seven|ten|a few|many) /.test(s.e);
 
-function one(T, ask, say) { // the first simple sentence in T, taken off its front
+const join0 = (before, ...x) => before.concat(x).filter(Boolean).join(", ");
+function one(T, ask, say, asked) { // the first simple sentence in T, taken off its front
   const before = [], D = new Set(), after = [], take = () => T.shift(), at = (...t) => T[0] && t.includes(T[0].t), object = x => OBJECT[x.e] || x.e;
-  let s = null, no = null, modal = "", wh = "";
+  let s = null, no = null, modal = "", wh = "", spot = false;
   if (at("F")) before.push(take().e);
   while (at("k", "P") && T[1] && !(T[0].t === "P" && !T.slice(1).some(x => !/[dMEHb]/.test(x.t)))) before.push(take().e);
   if (at("p", "n", "w", "h") && !(T[0].t === "h" && !T[1])) s = take();
+  else if (before.length === 1 && at("v") && /^(來|去|過|到|走|盡|完)$/.test(T[0].c) && !T[1] && /(year|month|day|night|spring|summer|autumn|winter|tomorrow|morning|evening)$/.test(before[0]) && !/^(in|on|at|for) /.test(before[0])) s = { t: "n", e: before.pop() };
   if (s && s.t === "p" && at("p") && !T[1]) return s.e === "I" ? "me, " + object(take()) : s.e + " and " + object(take());
   if (s && at("f") && T[0].e === "and" && T[1] && /[pnw]/.test(T[1].t)) { take(); const x = take(); s = { t: "n", e: s.e + " and " + (s.t === "p" ? object(x) : x.e), both: true }; }
   for (;;) {
     if (at("d")) { const x = take(); D.add(x.e); }
     else if (at("k") || at("P") && T[1] && !/^[dMEHb]*$/.test(tags(T.slice(1)))) after.push(take().e);
-    else if (at("x")) { const x = take(); if (!(no && no.e === "yet")) no = x; } else if (at("m")) { const m = take().e; modal = modal === m ? m + ", " + m : modal ? modal + " " + m : m; } else if (at("q", "Q")) wh = take().e;
+    else if (at("x")) { const x = take(); if (!(no && no.e === "yet")) no = x; } else if (at("m")) { const m = take().e; modal = modal === m ? m + ", " + m : modal ? modal + " " + m : m; } else if (at("q", "Q")) { spot = T[0].t === "Q"; wh = take().e; }
     else if (at("f") && T[1] && /[pnwk]/.test(T[1].t)) { const f = take(); after.unshift(f.e.replace("and", "with") + " " + object(take())); }
+    else if (at("f") && /^(為|為了|以)$/.test(T[0].c) && T[1] && T[1].t === "v") { take(); return join0(before, s ? s.e : "", "to " + one(T, false, true)); }
     else if (at("f")) after.unshift(take().e.replace("and", "with"));
-    else if (at("b", "e", "K", "j", "l", "u", "-")) { const x = take(); if (x.t === "-" && x.e) D.add(x.e); }
+    else if (at("b", "e", "K", "j", "l", "u", "-")) { const x = take(); if (x.t === "-" && x.e) D.add(x.e); else if (/[eKlu]/.test(x.t)) loose++; }
     else break;
   }
+  if (no && no.c === "不" && modal !== "dare to" && T.length && (T[T.length - 1].t === "b" || T.length === 1 && T[0].was)) { no = null; D.add("no longer"); if (T[T.length - 1].t === "b") T.pop(); for (const x of T) if (x.was) x.was = false; }
+  if (no && s && s.t === "w" && (D.delete("too") || D.delete("all"))) { s = { t: "n", e: "no one" }; if (T[0] && T[0].t === "v" && /^沒/.test(no.c)) T[0].was = true; no = null; } // 誰也沒有來 = no one came
+  if (no && /^(沒有|無|還沒有|還沒|未)$/.test(no.c) && at("n")) { const x = take(), what = "no " + bare(x.e) + (at("v") && s ? " to " + take().with : ""), no0 = no.e === "yet"; no = null; if (!s) return join0(before, what); const early = D.has("still") ? " still" : ""; return join0(before, s.e + early + (he(s) ? " has " : " have ") + what + (no0 ? " yet" : "") + (D.has("too") ? " either" : "")); }
+  let whole = ""; if (s && D.has("all") && at("v") && /^(I|he|she|you)$/.test(s.e)) { D.delete("all"); whole = "all"; }
   if (/^every /.test(before[0] || "") || s && /^every/.test(s.e)) D.delete("all");
+  if (no && modal === "dare to") { modal = "dare not"; no = null; }
   const third = he(s), S = s ? s.e : "", low = x => D.has(x) && D.delete(x) ? x : "";
   // where the small words go
   const place = negative => { const early = ["still", "first_", "truly_", "already", "once", "only", "always", "never", "no longer", "all", "at last"].filter(low), late = [];
@@ -660,79 +698,94 @@ function one(T, ask, say) { // the first simple sentence in T, taken off its fro
   const be = s ? s.e === "I" ? "am" : third ? "is" : "are" : "";
   const finish = (kind, core, rest = "", was, going) => {
     const negative = !!no, never = no && no.e === "never", yet = no && no.e === "yet", { early, late, front } = place(negative); if (never) early.push("never"); if (yet) late.unshift("yet");
-    const tail = join(rest, late, after.join(", ")), lead = before.concat(front.map(x => x)).join(", "), n = no && !never ? "not" : ""; let m;
-    const asked = (ask || wh) && s && s.t !== "w";
-    if (kind === "be") { const a = n ? early.filter(x => x === "still") : early; m = modal ? join(asked ? [modal, S] : [S, modal], n, early, "be", core, tail) : asked ? join(wh, was ? third || S === "I" ? "was" : "were" : be, S, n, early, core, tail) : s ? join(S, was ? third || S === "I" ? "was" : "were" : be, a, n, early.filter(x => !a.includes(x)), core, tail) : /^there (is|are)/.test(core) ? join(core.replace(/^there (is|are)/, (m) => join(m, early)), tail) : join(early, n, core, tail); }
+    const tail = join(rest, late, after.join(", ")), heads = before.concat(front), light = /^(if|and|but|so|then|only then|maybe|when|just)$/, lead = heads.every(x => light.test(x)) ? heads.join(" ") : heads.join(", "), n = no && !never ? "not" : ""; let m;
+    const asked = !say && (ask || wh) && s && s.t !== "w";
+    if (kind === "be") { const a = n ? early.filter(x => x === "still") : early; m = modal ? join(asked ? [modal, S] : [S, modal], n, early, "be", core, tail) : asked ? join(wh, was ? third || S === "I" ? "was" : "were" : be, S, n, early, core, tail) : s ? join(S, was ? third || S === "I" ? "was" : "were" : be, a, n, early.filter(x => !a.includes(x)), core, tail) : /^there (is|are|was|were|will)\b/.test(core) ? join(core.replace(/^there \w+/, m => join(m, early)), tail) : /^(is|are|was|were) there/.test(core) ? join(core.replace(/^\w+ there/, m => join(m, early)), tail) : join(early, n, core, tail); }
     else if (modal) m = asked ? join(wh, /^(dare|want) to/.test(modal) ? ["do", S, n, early, modal] : [modal.split(" ")[0], S, n, early, modal.split(" ").slice(1)], core, tail) : join(S, n && early.includes("still") ? "still" : "", modal === "can" && n ? "cannot" : [modal, n], early.filter(x => !(n && x === "still")), core, tail);
     else if (going && s && !asked) m = join(S, be, n, early, bent(core, "ing"), tail);
     else if (asked) m = join(wh, yet ? (third ? "has" : "have") : was || early.includes("once") || early.includes("already") && !STATIVE.test(core) ? "did" : third ? "does" : "do", S, n, early, yet ? bent(core, "en") : core, tail);
     else if (no && no.e === "don't") m = join(S, "don't", early, core, tail);
     else if (yet) m = s ? join(S, third ? "has" : "have", "not", early.filter(x => x !== "still"), bent(core, "en"), tail) : join("not", bent(core, "en"), tail);
+    else if (n && wh === "why" && !s) m = join("not", early, core, tail);
     else if (n) m = s ? join(S, early.filter(x => x === "still"), was || /^(沒|沒有)$/.test(no.c) ? "did not" : third ? "does not" : "do not", early.filter(x => x !== "still"), core, tail) : join(early, "not", /^(沒|沒有)$/.test(no.c) ? bent(core, "en") : bent(core, "ing"), tail);
+    else if (wh && !s && was) m = join(early, bent(core, "en"), tail);
+    else if (/^(how|where|when)$/.test(wh) && !s) m = join(early, "to", core, tail);
     else m = join(S, early, was || early.includes("once") || early.includes("already") && !STATIVE.test(core) ? bent(core, "ed") : going ? bent(core, "ing") : third ? bent(core, "s") : core, tail);
     if (wh && !asked) m = join(wh, m);
-    return (lead ? lead + (/^(if|and|but|so|then|only then|maybe|when|just)$/.test(lead) ? " " : ", ") : "") + m;
+    return (lead ? lead + (heads.every(x => light.test(x)) ? " " : ", ") : "") + m;
   };
   const trail = () => { for (;;) { // what may still hang on: time, place, how
-    if (at("k", "P")) after.push(take().e); else if (at("d") && (!T[1] || /[kPdMEHb]/.test(T[1].t) || /[a]/.test(T[1].t))) { const x = take(); if (at("a")) { after.unshift((x.e === "more" ? "more " : x.e === "very" ? "very " : x.e === "too_" ? "too " : x.e === "most" ? "most " : x.e + " ") + adverb(take().e)); } else D.add(x.e); }
+    if (at("k", "P")) after.push(take().e); else if (at("r") && T[1] && /[pnwk]/.test(T[1].t)) { const r = take(); after.push(r.e + " " + object(take())); } else if (at("d") && (!T[1] || /[kPdMEHb]/.test(T[1].t) || /[a]/.test(T[1].t))) { const x = take(); if (at("a")) { after.unshift((x.e === "more" ? "more " : x.e === "very" ? "very " : x.e.replace(/_+$/, "") + " ") + adverb(take().e)); } else D.add(x.e); }
     else if (at("a") && !T[1] && !at("a", "") ) break; else if (at("f") && T[1] && /[pnw]/.test(T[1].t) && !T[2]) { const f = take(); after.push(f.e.replace("and", "with") + " " + object(take())); }
     else if (at("b", "e", "K", "j", "-", "T")) take(); else break; } };
-  const adverb = w => /^(late|early|long|far|few|many|enough|first)$/.test(w) ? w : w === "good" ? "well" : /y$/.test(w) ? w.slice(0, -1) + "ily" : w + "ly";
 
+  if (spot && s && !T.length) return finish("be", "");                                                                  // where is your mother
   if (at("s") && s && T[1] && T[1].t === "p" && T[2] && /[vm]/.test(T[2].t)) { take(); return finish("be", "") .replace(/ (am|is|are)\b/, "").replace(/^I\b/, "me") + ", " + one(T, false, true); }
-  if (at("s") && T[1] && T[1].t === "v" && !(T[2] && T[2].t === "e")) { take(); T[0].now = !T[0].was; }
-  if (at("s")) { take(); let x = ""; if (at("v", "a", "d", "m", "x")) x = one(T, false, true); else if (at("p", "n", "w", "h", "k", "P")) { const y = take(); x = y.t === "p" ? object(y) : y.e; if ((y.t === "w" || y.t === "h") && s && s.t !== "w" && s.t !== "h" && !T.length) { wh = y.e; x = ""; } if (s && s.t === "w" && y.t === "p") { trail(); return join(s.e, y.e === "I" ? "am" : he(y) ? "is" : "are", D.has("still") ? "still" : "", y.e, after); } if (T.length && at("v", "a", "d", "m", "x", "y", "z", "r")) { T.unshift(y); x = one(T, false, true); } } trail(); const was = D.has("once"); if (!s && !ask && !wh && x && !/^(who|what)/.test(x)) { return finish("be", x); } return finish("be", x, "", was); }
+  if (at("s") && T[1] && T[1].t === "v" && !(T[2] && T[2].t === "e")) { take(); if (T[0].was) { const v = take(); trail(); return finish("be", bent(v.with, "en")); } T[0].now = true; }
+  if (at("s")) { take(); let x = ""; if (at("v", "a", "d", "m", "x")) x = one(T, false, true); else if (at("p", "n", "w", "h", "k", "P")) { const y = take(); x = y.t === "p" ? object(y) : y.e; if ((y.t === "w" || y.t === "h" || y.who) && s && s.t !== "w" && s.t !== "h" && !T.length) { wh = y.e; x = ""; } if (s && s.t === "w" && y.t === "p") { trail(); return join(s.e, y.e === "I" ? "am" : he(y) ? "is" : "are", D.has("still") ? "still" : "", y.e, after); } if (T.length && at("v", "a", "d", "m", "x", "y", "z", "r") && !(s && y.t === "n")) { T.unshift(y); x = one(T, false, true); } } trail(); const was = D.has("once"); if (!s && !ask && !wh && x && !/^(who|what)/.test(x)) { return finish("be", x); } return finish("be", x, "", was); }
   if (at("v")) {
     const v = take(); if (v.was && /^(知|知道|記得|記|明白|願意)$/.test(v.c)) { v.was = false; if (!D.has("still")) D.add("now"); } let e = v.e, rest = "", adj = e[0] === "!" ? e.slice(1) : "";
     if (v.now === undefined && at("K")) { take(); v.now = true; }
     // 唱給你聽 = sing for you to hear
     if (at("g") && T[1] && /[pnw]/.test(T[1].t)) { take(); rest = "to " + object(take()); if (at("v")) { const y = take(); rest = rest.replace(/^to/, "for") + " to " + (y.c === "聽" ? "hear" : y.e); } trail(); return finish("v", e, rest, v.was, v.now); }
-    const takes = at("p", "n", "w", "h") && !(STILL.test(v.c) && T[1] && /[vazsrydmx]/.test(T[1].t)) && !(T[0].t === "n" && STILL.test(v.c) && v.c !== "來" && v.c !== "去" && v.c !== "回") && !(T[0].t === "p" && /^p[dkxmPf]*[vsyrzg]/.test(tags(T)) && !HEARS.test(v.c) && !WANTS.test(v.c) && v.c !== "讓" && !(LOVES.test(v.c) && /^p[vz]/.test(tags(T))));
-    if (takes) {
+    const takes = at("p", "n", "w", "h") && !(TELLS.test(v.c) && /^n[dkxm]*[vazsy]/.test(tags(T))) && !(STILL.test(v.c) && T[1] && /[vazsrydmx]/.test(T[1].t)) && !(T[0].t === "n" && STILL.test(v.c) && v.c !== "來" && v.c !== "去" && v.c !== "回") && !(T[0].t === "p" && /^p[dkxmPf]*[vsyrzg]/.test(tags(T)) && !HEARS.test(v.c) && !WANTS.test(v.c) && v.c !== "讓" && !(LOVES.test(v.c) && /^p[vz]/.test(tags(T))));
+    if (v.how) after.push(v.how);
+    if (!takes && at("p", "n", "w") && T[1] && TELLS.test(v.c)) { rest = one(T, false, true); if (v.c === "說") e = v.with; if (v.c === "說" && !/^(who|what|when|where|why|how|which|whose)\b/.test(rest)) rest = "that " + rest; }
+    else if (takes) {
       const x = take(); e = v.with; adj = "";
       if (v.c === "想" && x.t === "n" && !/^(娘|女兒|你|家)$/.test(x.c || "")) e = "think of"; if (v.c === "謝" && x.t !== "p") e = "wither";
       if ((x.t === "w" || x.t === "h") && s && s.t !== "w" && !T.length) { wh = x.t === "w" ? "who" : "what"; if (/ (to|for|of|at|on)$/.test(e)) rest = ""; return finish("v", e, rest, v.was, false); } // who do you love
-      rest = object(x);
-      if (T[0] && /[vazsrydmxg]/.test(T[0].t) && !(T[0].t === "d" && (!T[1] || /[kPda]/.test(T[1].t))) && !(T[0].t === "a" && false)) {
-        if (v.c === "讓" || HEARS.test(v.c) || WANTS.test(v.c)) { const deep = one(T, false, true), bare_ = deep; rest += " " + (WANTS.test(v.c) ? "to " : "") + bare_; }
+      rest = s && s.t === "p" && x.t === "p" && s.e === x.e && /^(I|you|we)$/.test(x.e) ? { I: "myself", you: "yourself", we: "ourselves" }[x.e] : object(x);
+      if (T[0] && /[vazsydmxg]/.test(T[0].t) && !(T[0].t === "d" && (!T[1] || /[kPda]/.test(T[1].t))) && !(T[0].t === "a" && false)) {
+        if (v.c === "讓" || HEARS.test(v.c) || WANTS.test(v.c)) { if (!HEARS.test(v.c) && T[T.length - 1].t === "b") T.pop(); if (T[0].was && v.c !== "聽見") T[0].was = WANTS.test(v.c) || v.c === "讓" ? false : T[0].was; if (/^(等|等到|候|待)$/.test(v.c) && tags(T).replace(/^[dkxm]*/, "")[0] !== "v") { T.unshift(x); e = "wait"; rest = "until " + one(T, false, true); } else rest += " " + (WANTS.test(v.c) ? T[0].t === "s" ? "to be " : "to " : "") + one(T, false, true); }
       }
-    } else if (at("v", "m") && TO.test(v.c)) { rest = "to " + one(T, false, true); adj = adj; if (v.c === "想") e = "want"; }
-    else if (at("p", "n") && HEARS.test(v.c) && T[1]) { rest = one(T, false, true); }
+    } else if (at("v", "m") && TO.test(v.c)) { T[0].was = false; rest = "to " + one(T, false, true); if (v.c === "想") e = "want"; }
+    if (takes && at("b") && !T[1]) { if (STATIVE.test(e)) D.add("now"); else v.was = true; }
     trail();
+    if (whole) rest = rest ? "all " + rest : "all";
     if (adj) return finish("be", join(D.has("very") && D.delete("very") ? "very" : "", adj), rest, v.was);
     return finish("v", e, rest, v.was, v.now);
   }
-  if (at("a")) { const words = [], x = take(); words.push(x.e); while (at("a")) words.push(take().e); const how = D.has("very") && D.delete("very") ? "very " : D.has("too_") && D.delete("too_") ? "too " : D.has("so__") && D.delete("so__") ? "so " : D.has("most") && D.delete("most") ? "the most " : D.has("more") && D.delete("more") ? "more " : ""; if (at("p") && !T[1]) { const y = take(); return finish("be", how + words.join(", ") + ", " + object(y)); } trail(); return finish("be", how + words.join(", "), x.now && !/(late|old|good)/.test(x.e) ? "now" : x.now ? "now" : ""); }
+  if (at("a")) { const words = [], x = take(); words.push(x.e); while (at("a")) words.push(take().e); if (s && s.t === "n" && !T.length && /^(too many|many|few)$/.test(x.e)) { const { late } = place(false); return join(x.e, plural(s.e), x.now ? "now" : "", late); } const how = D.has("very") && D.delete("very") ? "very " : D.has("too_") && D.delete("too_") ? "too " : D.has("so__") && D.delete("so__") ? "so " : D.has("most") && D.delete("most") ? "the most " : D.has("more") && D.delete("more") ? "more " : ""; if (at("p") && !T[1]) { const y = take(); return finish("be", how + words.join(", ") + ", " + object(y)); } trail(); return finish("be", how + words.join(", "), x.now && !/(late|old|good)/.test(x.e) ? "now" : x.now ? "now" : ""); }
   if (at("z")) { take(); trail(); return finish("be", "here"); }
   if (at("P")) { const p = take(); trail(); return finish("be", p.e); }
-  if (at("y")) { take(); const none = no; let x = at("p", "n", "w", "h") ? take() : null, rest = x ? object(x) : ""; if (x && x.t === "h" && s && !T.length) { wh = "what"; rest = ""; } if (none && s) { no = null; return finish("v", "have", "no " + bare(rest || "nothing")); } if (x && at("v", "a", "m", "d") && !(at("d") && !T[1])) { T.unshift({ t: "p", e: /one$|^(I|you|he|she|we|they)$/.test(x.e) ? "who" : "that", c: "" }); rest += " " + one(T, false, true); } trail(); if (s && !none) return finish("v", "have", rest); return finish("be", (none ? "no " + bare(rest) : before.length || !s ? "there " + (x && x.t !== "p" && many(x.e) ? "are " : "is ") + rest : rest)); }
+  if (at("y")) { take(); const none = no; let x = at("p", "n", "w", "h") ? take() : null, rest = x ? object(x) : ""; if (x && x.t === "h" && s && !T.length) { wh = "what"; rest = ""; } if (none && s) { no = null; return finish("v", "have", "no " + bare(rest || "nothing")); } if (x && at("v", "a", "m", "d") && !(at("d") && !T[1])) { T.unshift({ t: "p", e: /one$|^(I|you|he|she|we|they)$/.test(x.e) ? "who" : "that", c: "" }); rest += " " + one(T, false, true); } trail(); if (s && !none) return finish("v", "have", rest); if (none) return finish("be", "no " + bare(rest)); const more = x && x.t !== "p" && many(x.e), is = D.has("once") ? more ? "were" : "was" : more ? "are" : "is"; if (modal && modal !== "dare not") { const m = modal; modal = ""; return finish("be", "there " + m + " be " + rest); } return finish("be", asked || ask ? is + " there " + rest : "there " + is + " " + rest); }
   if (at("r") && T[1] && /[pn]/.test(T[1].t) && T[2] && /[v]/.test(tags(T.slice(2)).replace(/^[dkxm]*/, "")[0] || "")) { take(); const sub = one(T, false, true); return (before.length ? before.join(", ") + ", " : "") + (s ? join(object(s), D.has("too") && "too") + ", " : "") + "as " + sub; }
   if (at("r")) { const r = take(), x = at("p", "n", "w", "k", "h", "a", "P") ? take() : null; trail(); return finish("be", r.e + (x ? " " + (x.c === "初" ? "the first time" : object(x)) : "")); }
   if (at("g")) { take(); if (at("p", "n", "w")) { const x = object(take()); if (at("v")) { const v = take(), y = at("p", "n", "h") ? object(take()) : ""; trail(); return finish("v", "let", join(x, y ? v.with : v.e, y)); } const y = at("n", "p", "h", "a") ? take() : null; trail(); return finish("v", "give", join(x, y ? object(y) : "")); } trail(); return finish("v", "give"); }
   // no predicate: a name, a cry, me too
-  if (no && no.e === "no" && !s && at("p", "n")) { const x = take(); return "no " + bare(object(x)); }
+  if (no && no.e === "no" && !s && at("p", "n")) { const x = take(); return join0(before, "no " + bare(object(x))); }
   if (modal && !T.length) { return finish("v", "", ""); }
+  if (!no && !s && at("p", "n", "w")) s = take();
   if (no && !s && at("p", "n", "w", "h")) { const x = take(); return join(no.e === "yet" ? "not yet" : no.e === "don't" ? "not" : no.e, D.has("still") ? "still" : "", object(x)); }
   if (at("h")) { const x = take(); return (s ? s.e + ", " : "") + x.e; }
   if (s && s.t === "p" && D.has("all") && !T.length && D.delete("all")) { const { late } = place(false); return join("all of", s.e === "you all" ? "you" : object(s), late); }
+  if (s && !T.length) { const as = ["as at first", "as long ago", "as new"].find(low); if (as) return finish("be", as); }
   const { early, late, front } = place(!!no); let S2 = s ? (s.t === "p" && (late.length || early.length || !T.length) ? object(s) : s.e) : "";
   if (wh && !s) S2 = wh; else if (wh) S2 = wh + " " + S2; if (no) S2 = join(no.e === "yet" ? "not yet" : no.e, S2);
-  const only = join(front, early, S2, late, after); return (before.length ? before.join(", ") + (only ? ", " : "") : "") + only || (T.length ? (take(), "") : "");
+  const only = join(front, early, modal, S2, late, after), text = (before.length ? before.join(", ") + (only ? before.length === 1 && /^(if|and|but|so|or|then)$/.test(before[0]) ? " " : ", " : "") : "") + only; return text || (T.length && T[0].e ? take().e : "");
 }
 
+const SAYINGS = { 你好嗎: "how are you", 妳好嗎: "how are you", 好久不見: "it has been so long", 好不好: "all right", 沒有了: "no more", 不是: "no", 是的: "yes", 對不起: "sorry" };
+let loose = 0; // pieces that did not become part of a sentence
 function clauseToEnglish(clause, mark) {
-  let T = cut(clause); if (!T.length) return ""; let cry = false, ask = false;
+  const said = SAYINGS[clause.replace(/[啊呀啦]+$/, "")]; if (said) return said;
+  const time = clause.match(/^(還|仍)?來(得|不)及(了|嗎|麼)*$/); if (time) return time[2] === "不" ? "it is too late" : /[嗎麼？]/.test(clause + mark) ? "is there still time" : "there is still time";
+  let T = cut(clause); if (!T.length) { if (clause) loose++; return ""; } let cry = false, ask = !!T.asks;
   while (T.length > 1 && /[MEH]/.test(T[T.length - 1].t)) { const x = T.pop(); if (x.t === "M") ask = true; else if (x.t === "H" && x.e === "!") cry = true; }
-  if (T.length === 1 && T[0].t === "b") return "done"; if (T.length === 1 && /[MEH-]/.test(T[0].t)) return { M: "?", E: "and", H: "ah" }[T[0].t] || T[0].e;
-  if (T.length === 1 && T[0].t === "l") as(T[0], "l"); T = gather(T, /？/.test(mark));
+  if (T.length === 1 && T[0].t === "b") return "done"; if (T.length === 1 && /[MEH-]/.test(T[0].t)) loose += 2; if (T.length === 1 && /[MEH-]/.test(T[0].t)) return { M: "?", E: "and", H: "ah" }[T[0].t] || T[0].e;
+  if (T.length === 1 && /^[也亦]$/.test(T[0].c)) { loose++; return "also"; } if (T.length === 1 && T[0].c === "是") return "yes";
+  const cuts = T.findIndex((x, i) => i && i < T.length - 1 && /[MEH]/.test(T[i].t)); if (cuts > 0) { const text = T.map(x => x.c), a = clauseToEnglish(text.slice(0, cuts + 1).join(""), ""), b = clauseToEnglish(text.slice(cuts + 1).join(""), mark); return [a.replace(/!$/, ""), b].filter(Boolean).join(", "); } if (/[MEH]/.test(T[0].t)) { loose++; T.shift(); }
+  if (T.length === 1 && T[0].t === "l") as(T[0], "l"); if (T.length > 2 && T.every(x => x.c === T[0].c)) loose++; T = gather(T, /？/.test(mark));
   // when you come, after the flowers fall
   const out = []; let guard = 0;
   if (T.length > 2 && T[0].c === "不" && T[1].t === "p" && /[vazsyrm]/.test(tags(T))) { out.push("no"); T.shift(); }                       // 不我… = no, I …
   while (T.length && guard++ < 40) {
     const end = T.findIndex((x, i) => i && (x.t === "T" || x.t === "l" && /^[前後]$/.test(x.c)));
     if (end > 0 && /[vazsry]/.test(tags(T.slice(0, end)))) { const word = T[end].t === "T" ? "when " : T[end].c === "後" ? "after " : "before ", sub = T.slice(0, end).filter(x => x.t !== "e"); T = T.slice(end + 1); if (!/[vazsyrg]/.test(tags(sub))) { out.push("the time of " + sub.map(x => x.e).join(" ")); continue; } const doing = sub.find(x => /[vazsyrg]/.test(x.t)).t === "v", bareVerb = !/[pnw]/.test(tags(sub).replace(/v.*/, "")); const said = []; while (sub.length) { const n = sub.length, x = one(sub, false, true); if (x) said.push(x); if (sub.length === n) sub.shift(); } let e = said.join(", "); if (bareVerb && said.length === 1 && doing) e = e.replace(/^(\w+)/, w => /^(still|not|too|in|on|at|like|here|will|can|there|is|are|once|already|\w+ly)$/.test(w) || /ed$/.test(w) ? w : bent(w, "ing")); out.push(word + e); continue; }
-    const n = T.length; const e = one(T, ask, false); if (e) out.push(e); if (T.length === n) T.shift();
+    const n = T.length; const e = one(T, ask, false, /？/.test(mark)); if (e) out.push(e); if (T.length === n) { T.shift(); loose++; }
   }
+  loose += Math.max(0, out.length - 1);
   let s = out.join(", ").replace(/\bi\b/g, "I").replace(/\s+/g, " ").trim(); if (cry && s && !/[?!]$/.test(s)) s += "!";
   return s;
 }
@@ -744,12 +797,15 @@ function toEnglish(chinese) {
   let out = "", fresh = true;
   for (const [all, clause, marks] of poem.matchAll(/([^。，？！、\s]*)([。，？！、\s]*)/g)) {
     if (!all) continue; const e = clauseToEnglish(clause, marks); if (!e) { if (/\n/.test(marks) && out && !/\n$/.test(out)) { out = out.trimEnd() + "\n"; } continue; }
-    const wh = /^[^知記問忘說]*(誰|什|甚麼|何|怎|幾時|哪)/.test(clause), pause = /，|、/.test(marks) && !/[。？！]/.test(marks), stop = /[。？！]/.test(marks), last = !marks;
+    const wh = /^[^知記問忘說]*(誰(?!也|都)|什|甚麼|何|怎|幾時|哪)/.test(clause), pause = /，|、/.test(marks) && !/[。？！]/.test(marks), stop = /[。？！]/.test(marks), last = !marks;
     const mark = /[?!]$/.test(e) ? "" : /？/.test(marks) || /[嗎麼]$/.test(clause) || wh && !pause ? "?" : /！/.test(marks) ? "!" : /。/.test(marks) ? "." : pause ? "," : / /.test(marks) ? "." : "";
     out += (fresh ? e[0].toUpperCase() + e.slice(1) : e) + mark + (/\n/.test(marks) ? "\n" : last ? "" : " "); fresh = /[.?!]\s*$/.test(out) || /\n/.test(marks) && !pause || !mark && !last;
   }
   return out.trim().replace(/,$/, "");
 }
 
-return { toTheirs, toEnglish };
+// How badly an answer falls apart: 0 when every line of it is a phrase or a sentence.
+function looseEnds(chinese) { loose = 0; toEnglish(chinese); return loose + (/(.)\1{3}/u.test(chinese) ? 3 : 0) + (/^[一不又也]我/.test(chinese) ? 1 : 0) + (/^[一不也嗎的了]。/.test(chinese) ? 1 : 0); }
+
+return { toTheirs, toEnglish, looseEnds };
 })();
