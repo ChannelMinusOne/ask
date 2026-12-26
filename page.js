@@ -1,10 +1,10 @@
 const $ = id => document.getElementById(id), SITE = "https://channelminusone.github.io/ask/", PLAIN = matchMedia("(prefers-reduced-motion: reduce)");
-const worker = new Worker("worker.js?1"), MARKS = /^[。，？！]$/;
+const worker = new Worker("worker.js?2"), MARKS = /^[。，？！]$/;
 let gloss = { chars: {}, words: {} }, said = {}, awake = false, count = 0, now = null;
-const load = (url, keep) => fetch(url).then(r => r.json()).then(keep).catch(() => {}), glossary = Promise.all([load("gloss.json?1", g => gloss = g), load("said.json?1", s => said = s)]);
+const load = (url, keep) => fetch(url).then(r => r.json()).then(keep).catch(() => {}), glossary = Promise.all([load("gloss.json?2", g => gloss = g), load("said.json?2", s => said = s)]);
 
 // Our English for an answer: by hand if it is one that people are likely to get, by the rules in talk.js if not.
-const speak = poem => (said[poem] ?? toEnglish(poem)).split("\n").filter(Boolean);
+const speak = poem => (said[poem] ?? toEnglish(poem)).replace(/'/g, "’").split("\n").filter(Boolean);
 
 // Asking
 function tell(text, plain) { $("status").textContent = text; $("status").className = plain ? "plain" : ""; }
@@ -12,12 +12,11 @@ const REFUSE = {
   crisis: "That's not one for a toy that writes verse at random and understands nothing. If you're thinking about ending your life, or someone is hurting you, please talk to a person. In the US and Canada call or text 988, in the UK and Ireland call 116 123, anywhere else findahelpline.com has a number near you. If you're in danger right now, call your local emergency number.",
   skip: "Not a question for a toy that writes at random. Ask it something else.",
 };
-function ask(text, turn = 0, linked = false) {
+function ask(text, turn = 0) {
   text = text.trim().replace(/\s+/g, " "); if (!text) return $("question").focus();
   const refused = guard(text); if (refused) { hush(); return tell(REFUSE[refused], true); }
   const { text: line, parts } = HAN.test(text) ? straight(text) : toTheirs(text); if (!parts.some(p => p.chars)) { hush(); return tell("It has no character for any of that. Try other words.", true); }
-  if (linked) text = parts.map(p => p.chars || p.quiet ? p.word : "…").join(HAN.test(text) ? "" : " ");
-  now = { id: ++count, text: tidy(text), parts, line, turn };
+  now = { id: ++count, typed: text, text: tidy(text, line), parts, line, turn };
   tell(awake ? "It is writing eight answers" : "Loading the model, 1.7 MB"); for (const b of ["again", "post", "save", "link"]) $(b).disabled = true;
   worker.postMessage({ id: now.id, line, turn });
 }
@@ -27,7 +26,7 @@ function straight(text) {
   const parts = Array.from(text.replace(/[\s?？!！.。,，]+/g, " ").trim(), c => { const i = SIMPLE.indexOf(c); if (i >= 0 && i % 2 === 0) c = SIMPLE[i + 1]; return { word: c, chars: gloss.chars[c] ? c : "" }; }).filter(p => p.word !== " ");
   return { parts, text: parts.map(p => p.chars || "＊").join("") + (/[。.!！]$/.test(text) ? "。" : "？") };
 }
-const tidy = t => { t = t[0].toUpperCase() + t.slice(1); return /[?!.…]$/.test(t) ? t : t + "?"; };
+const tidy = (t, line) => { t = t.replace(/\bi\b/g, "I"); t = t[0].toUpperCase() + t.slice(1); return /[?!.…。？！]$/.test(t) ? t : t + (HAN.test(t) ? line.slice(-1) : line.endsWith("。") ? "." : "?"); };
 function hush() { now = null; count++; $("answer").hidden = true; still(); }
 
 $("form").onsubmit = e => { e.preventDefault(); ask($("question").value); };
@@ -71,8 +70,9 @@ function setting({ text, poem, english }) { // where everything goes
   const size = Math.min(74, 330 / columns.length), step = size * 1.1, wide = size * 1.25, left = 1140 - wide * columns.length, room = left - 64 - 34;
   const verse = columns.flatMap((p, x) => p.map((c, y) => [c, 1140 - wide * (x + .5), 64 + step * (y + .5)]));
   let ask = 42, asked; do asked = wrap(`“${text}”`, `italic ${ask}px ${SERIF}`, room); while (asked.length > 2 && (ask -= 3) > 26);
-  const top = 64 + asked.length * ask * 1.25 + 18; let big = 66, said;
-  do said = english.map(s => wrap(s, `${big}px ${SERIF}`, room)); while (top + said.flat().length * big * 1.2 > 478 && (big -= 2) > 28);
+  const top = 64 + asked.length * ask * 1.25 + 18; let big = 90, said, lines;
+  do { said = english.map(s => wrap(s, `${big}px ${SERIF}`, room)); lines = said.flat().length; } while ((top + lines * big * 1.2 > 478 || lines > english.length && big > 56) && (big -= 2) > 28);
+  said = english.map(s => { let w = room, best = wrap(s, g.font, w); while (best.length > 1) { const next = wrap(s, g.font, w -= 10); if (next.length > best.length) break; best = next; } return best; }); // even lines, no lonely last word
   return { verse, size, asked, ask, said, big, top };
 }
 const ease = (t, from, long) => { const x = Math.min(1, Math.max(0, (t - from) / long)); return x * x * (3 - 2 * x); };
@@ -97,9 +97,9 @@ function show(mine) {
   return new Promise(done => { let from; const tick = t => { from ??= t; if (now !== mine) return done(); if (t - from >= end) { paint(s, Infinity); return done(); } paint(s, t - from); requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
 }
 
-// Sharing. A link carries the words it knows and nothing else, so nobody can put other words on our page with it.
-const slug = () => now.parts.map(p => p.chars || p.quiet ? p.word.toLowerCase().replace(/[^\p{L}\p{N}']+/gu, "-") : "_").join(HAN.test(now.line) && HAN.test(now.parts[0].word) ? "" : "-") + (now.turn ? "." + (now.turn + 1) : "");
-const address = () => SITE + "#" + encodeURI(slug());
+// Sharing. A link carries the question and which answer it was: #What-is-love is the first one, #What-is-love~3 the third.
+const slug = () => now.typed.replace(/[?!.,;:"“”。？！，\s]+/g, " ").trim().split(" ").map(encodeURIComponent).join("-") + (now.turn ? "~" + (now.turn + 1) : "");
+const address = () => SITE + "#" + slug();
 $("save").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(now.picture); a.download = "ask-their-daughter.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9e3); };
 $("link").onclick = async () => { try { await navigator.clipboard.writeText(address()); $("note").textContent = "Copied. It opens on this question and this answer."; } catch { $("note").textContent = address(); } };
 $("post").onclick = async () => {
@@ -110,8 +110,8 @@ $("post").onclick = async () => {
   $("note").textContent = copied ? "The picture is on your clipboard. Paste it into the post." : "To have the picture in the post, save it and attach it.";
 };
 function arrive() {
-  const [, words, turn] = decodeURI(location.hash).match(/^#([\p{L}\p{N}'_-]{1,120})(?:\.(\d{1,3}))?$/u) ?? []; if (!words) return;
-  const text = words.split("-").map(w => w === "_" ? "…" : w).join(" "); $("question").value = words.includes("_") ? "" : tidy(text); ask(text, Math.max(0, (turn | 0) - 1), true);
+  const [, words, turn] = location.hash.match(/^#([^~]{1,900})(?:~(\d{1,3}))?$/) ?? []; if (!words) return;
+  try { const text = words.split("-").map(decodeURIComponent).join(" ").slice(0, 90); $("question").value = text; ask(text, Math.max(0, (turn | 0) - 1)); } catch {}
 }
 addEventListener("hashchange", arrive);
 arrive();
