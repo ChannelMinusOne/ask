@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id), SITE = "https://channelminusone.github.io/ask/", PLAIN = matchMedia("(prefers-reduced-motion: reduce)"), NARROW = matchMedia("(max-width: 860px)"), TOUCH = matchMedia("(pointer: coarse)");
 const worker = new Worker("worker.js?3"), MARKS = /^[。，？！]$/;
-let gloss = { chars: {}, words: {} }, said = {}, awake = false, count = 0, now = null;
+let gloss = { chars: {}, words: {} }, said = {}, awake = false, broken = "", count = 0, now = null;
 const load = (url, keep) => fetch(url).then(r => r.json()).then(keep).catch(() => {}), glossary = Promise.all([load("gloss.json?3", g => gloss = g), load("said.json?3", s => said = s)]);
 
 // Our English for an answer: one by one if it is one that people are likely to get, by the rules in talk.js if not.
@@ -17,6 +17,7 @@ function ask(text, turn = 0) {
   text = text.trim().replace(/\s+/g, " "); if (!text) return $("question").focus();
   const refused = guard(text); if (refused) { hush(); return tell(REFUSE[refused], true); }
   const { text: line, parts } = HAN.test(text) ? straight(text) : toTheirs(text); if (!parts.some(p => p.chars)) { hush(); return tell("It has no character for any of that. Try other words.", true); }
+  if (broken) { hush(); return tell(broken, true); }
   now = { id: ++count, typed: text, text: tidy(text, line), parts, line, turn };
   tell(awake ? "It is writing eight answers" : "Loading the model, 1.7 MB"); for (const b of ["again", "post", "save", "link"]) $(b).disabled = true;
   $("copy").hidden = true; if (NARROW.matches) { $("question").blur(); $("form").scrollIntoView({ block: "start", behavior: PLAIN.matches ? "auto" : "smooth" }); } // on a phone, so that the picture is on the screen
@@ -35,8 +36,9 @@ $("form").onsubmit = e => { e.preventDefault(); ask($("question").value); };
 $("hints").onclick = e => { const b = e.target.closest("button"); if (b) { $("question").value = b.textContent; ask(b.textContent); } };
 $("again").onclick = () => ask(now.text, now.turn + 1);
 worker.onmessage = async ({ data: d }) => {
-  if (d.say === "error") return tell(d.text, true);
-  if (d.say === "ready") { awake = true; if (!now) tell(""); else tell("It is writing eight answers"); }
+  // What stands there while nothing is being asked is a kind word or a phone number. The model must not wipe it when it wakes up.
+  if (d.say === "error") { broken = d.text; if (now || !$("status").textContent) tell(broken, true); return; }
+  if (d.say === "ready") { awake = true; if (now) tell("It is writing eight answers"); }
   if (d.say !== "answer" || !now || d.id !== now.id) return;
   const mine = now; await Promise.all([glossary, ready]); if (now !== mine) return;
   now.poem = d.all[d.best].poem; now.english = speak(now.poem); tell("");
@@ -49,7 +51,7 @@ worker.onmessage = async ({ data: d }) => {
   if (TOUCH.matches) { URL.revokeObjectURL($("copy").src); $("copy").src = URL.createObjectURL(now.picture); $("copy").hidden = false; } // a canvas can't be pressed and held to save it, a picture can
   for (const b of ["again", "post", "save", "link"]) $(b).disabled = false;
 };
-worker.onerror = () => tell("Something broke. Try a current version of Chrome, Firefox or Safari.", true);
+worker.onerror = () => { broken = "Something broke. Try a current version of Chrome, Firefox or Safari."; if (now || !$("status").textContent) tell(broken, true); };
 
 // Characters with our English under them. The longest known word wins.
 function block(top, under, kind) { const s = document.createElement("span"), u = document.createElement("small"); if (kind) s.className = kind; s.lang = "zh-Hant"; s.append(top); u.lang = "en"; u.textContent = under; s.append(u); return s; }
