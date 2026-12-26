@@ -2,3 +2,4 @@
 *.z binary
 *.jpg binary
 *.woff2 binary
+*.wasm binary
