@@ -9,6 +9,7 @@ header a { color: var(--dim); text-decoration: none; }
 main { display: grid; grid-template: "talk picture" auto "answer picture" 1fr / minmax(0, 1fr) minmax(0, 1.08fr); gap: 0 56px; max-width: 1320px; margin: 0 auto; padding: 0 32px 56px; align-items: start; }
 #talk { grid-area: talk; } #answer { grid-area: answer; }
 figure { grid-area: picture; margin: 26px 0 0; position: sticky; top: 20px; }
+figure img { position: absolute; inset: 0; width: 100%; height: 100%; }
 canvas { display: block; width: 100%; height: auto; background: #31354a; }
 h1 { font-weight: normal; font-size: clamp(36px, 4.1vw, 60px); line-height: 1.06; letter-spacing: -.02em; margin: 44px 0 18px; }
 #talk > p { max-width: 32em; margin: 0 0 24px; }
@@ -45,6 +46,7 @@ details { margin: 14px 0 0; } summary { cursor: pointer; color: var(--gold); fon
 .notes p { font-size: 16.5px; margin: 0 0 13px; color: #c9c0ae; }
 @media (max-width: 860px) {
   header { padding: 16px 20px 0; } main { grid-template: "talk" auto "picture" auto "answer" auto / minmax(0, 1fr); padding: 0 0 36px; }
-  #talk, #answer { padding: 0 20px; } figure { position: static; margin: 0 0 18px; } h1 { margin: 16px 0 12px; } #talk > p { margin-bottom: 16px; }
-  #hints { gap: 2px 18px; } .notes { padding: 26px 20px 48px; grid-template-columns: minmax(0, 1fr); }
+  #talk, #answer { padding: 0 20px; } figure { position: relative; margin: 0 0 14px; } h1 { margin: 16px 0 12px; } #talk > p { margin-bottom: 16px; }
+  #talk > #hints { flex-wrap: nowrap; gap: 22px; overflow-x: auto; margin: 0 -20px 6px; padding: 0 20px; scrollbar-width: none; } #hints::-webkit-scrollbar { display: none; } #hints button { flex: none; }
+  #talk > #status { margin-bottom: 8px; } .notes { padding: 26px 20px 48px; grid-template-columns: minmax(0, 1fr); }
 }

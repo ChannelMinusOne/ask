@@ -1,4 +1,4 @@
-const $ = id => document.getElementById(id), SITE = "https://channelminusone.github.io/ask/", PLAIN = matchMedia("(prefers-reduced-motion: reduce)");
+const $ = id => document.getElementById(id), SITE = "https://channelminusone.github.io/ask/", PLAIN = matchMedia("(prefers-reduced-motion: reduce)"), NARROW = matchMedia("(max-width: 860px)"), TOUCH = matchMedia("(pointer: coarse)");
 const worker = new Worker("worker.js?2"), MARKS = /^[。，？！]$/;
 let gloss = { chars: {}, words: {} }, said = {}, awake = false, count = 0, now = null;
 const load = (url, keep) => fetch(url).then(r => r.json()).then(keep).catch(() => {}), glossary = Promise.all([load("gloss.json?3", g => gloss = g), load("said.json?2", s => said = s)]);
@@ -18,6 +18,7 @@ function ask(text, turn = 0) {
   const { text: line, parts } = HAN.test(text) ? straight(text) : toTheirs(text); if (!parts.some(p => p.chars)) { hush(); return tell("It has no character for any of that. Try other words.", true); }
   now = { id: ++count, typed: text, text: tidy(text, line), parts, line, turn };
   tell(awake ? "It is writing eight answers" : "Loading the model, 1.7 MB"); for (const b of ["again", "post", "save", "link"]) $(b).disabled = true;
+  $("copy").hidden = true; if (NARROW.matches) { $("question").blur(); $("form").scrollIntoView({ block: "start", behavior: PLAIN.matches ? "auto" : "smooth" }); } // on a phone, so that the picture is on the screen
   worker.postMessage({ id: now.id, line, turn });
 }
 // Questions typed in Chinese go in as they are. Simplified characters are turned into the ones it knows.
@@ -27,7 +28,7 @@ function straight(text) {
   return { parts, text: parts.map(p => p.chars || "＊").join("") + (/[。.!！]$/.test(text) ? "。" : "？") };
 }
 const tidy = (t, line) => { t = t.replace(/\bi\b/g, "I"); t = t[0].toUpperCase() + t.slice(1); return /[?!.…。？！]$/.test(t) ? t : t + (HAN.test(t) ? line.slice(-1) : line.endsWith("。") ? "." : "?"); };
-function hush() { now = null; count++; $("answer").hidden = true; still(); }
+function hush() { now = null; count++; $("answer").hidden = $("copy").hidden = true; still(); }
 
 $("form").onsubmit = e => { e.preventDefault(); ask($("question").value); };
 $("hints").onclick = e => { const b = e.target.closest("button"); if (b) { $("question").value = b.textContent; ask(b.textContent); } };
@@ -43,7 +44,9 @@ worker.onmessage = async ({ data: d }) => {
   $("others").replaceChildren(...d.all.filter((_, i) => i !== d.best).map(({ poem }) => { const li = document.createElement("li"), b = document.createElement("b"), i = document.createElement("i"); b.lang = "zh-Hant"; b.textContent = poem.replace(/\n+/g, " "); i.textContent = speak(poem).join(" "); li.append(b, i); return li; }));
   $("answer").hidden = false; $("note").textContent = ""; history.replaceState(null, "", "#" + slug());
   await show(now); if (now !== mine) return;
-  now.picture = await new Promise(r => $("picture").toBlob(r, "image/png")); for (const b of ["again", "post", "save", "link"]) $(b).disabled = false;
+  now.picture = await new Promise(r => $("picture").toBlob(r, "image/png")); if (now !== mine) return;
+  if (TOUCH.matches) { URL.revokeObjectURL($("copy").src); $("copy").src = URL.createObjectURL(now.picture); $("copy").hidden = false; } // a canvas can't be pressed and held to save it, a picture can
+  for (const b of ["again", "post", "save", "link"]) $(b).disabled = false;
 };
 worker.onerror = () => tell("Something broke. Try a current version of Chrome, Firefox or Safari.", true);
 
@@ -100,11 +103,12 @@ function show(mine) {
 // Sharing. A link carries the question and which answer it was: #What-is-love is the first one, #What-is-love~3 the third.
 const slug = () => now.typed.replace(/[?!.,;:"“”。？！，\s]+/g, " ").trim().split(" ").map(encodeURIComponent).join("-") + (now.turn ? "~" + (now.turn + 1) : "");
 const address = () => SITE + "#" + slug();
-$("save").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(now.picture); a.download = "ask-their-daughter.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9e3); };
+$("save").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(now.picture); a.download = "ask-their-daughter.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9e3); if (TOUCH.matches) $("note").textContent = "If nothing was saved, press and hold the picture."; };
 $("link").onclick = async () => { try { await navigator.clipboard.writeText(address()); $("note").textContent = "Copied. It opens on this question and this answer."; } catch { $("note").textContent = address(); } };
 $("post").onclick = async () => {
-  const text = `“${now.text}”\n\n“${now.english.join(" ")}”\n\nAsked the model OpenAI's agents made out of their own poems.`, file = new File([now.picture], "ask-their-daughter.png", { type: "image/png" });
-  if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) try { return await navigator.share({ files: [file], text: `${text}\n${address()}` }); } catch (e) { if (e.name === "AbortError") return; }
+  let text = `“${now.text}”\n\n“${now.english.join(" ")}”`; if (text.length < 172) text += "\n\nAsked the model OpenAI's agents made out of their own poems."; // 280 with the address and our name
+  const file = new File([now.picture], "ask-their-daughter.png", { type: "image/png" });
+  if (TOUCH.matches && navigator.canShare?.({ files: [file] })) try { return await navigator.share({ files: [file], text: `${text}\n${address()}` }); } catch (e) { if (e.name === "AbortError") return; }
   let copied = false; try { await navigator.clipboard.write([new ClipboardItem({ "image/png": now.picture })]); copied = true; } catch {}
   open(`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(address())}&via=ChannelMinusOne`, "_blank", "noopener");
   $("note").textContent = copied ? "The picture is on your clipboard. Paste it into the post." : "To have the picture in the post, save it and attach it.";
