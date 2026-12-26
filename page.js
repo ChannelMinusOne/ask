@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id), SITE = "https://channelminusone.github.io/ask/", PLAIN = matchMedia("(prefers-reduced-motion: reduce)"), NARROW = matchMedia("(max-width: 860px)"), TOUCH = matchMedia("(pointer: coarse)");
 const worker = new Worker("worker.js?3"), MARKS = /^[。，？！]$/;
 let gloss = { chars: {}, words: {} }, said = {}, awake = false, broken = "", count = 0, now = null;
-const load = (url, keep) => fetch(url).then(r => r.json()).then(keep).catch(() => {}), glossary = Promise.all([load("gloss.json?3", g => gloss = g), load("said.json?3", s => said = s)]);
+const load = (url, keep) => fetch(url).then(r => r.json()).then(keep).catch(() => {}), glossary = Promise.all([load("gloss.json?3", g => gloss = g), load("said.json?4", s => said = s)]);
 
 // Our English for an answer: one by one if it is one that people are likely to get, by the rules in talk.js if not.
 const speak = poem => (said[poem] ?? toEnglish(poem)).replace(/'/g, "’").split("\n").filter(Boolean);

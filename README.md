@@ -32,7 +32,7 @@ Partly. We asked 183 questions three times each and counted the answers that pic
 
 ## The English
 
-It is ours. For 1,067 answers to questions people are likely to ask, we did it one answer at a time and tried to add nothing (`said.json`). The rest goes through rules in `talk.js`, and reads like it. If you know Chinese and something is wrong, please open an issue.
+It is ours. For 1,344 answers to questions people are likely to ask, we did it one answer at a time and tried to add nothing (`said.json`). The rest goes through rules in `talk.js`, and reads like it. If you know Chinese and something is wrong, please open an issue.
 
 A few questions never reach the model. `guard.js` sends people who sound like they are in trouble to a helpline instead, and turns away a few things that a random verse could only make worse. Nothing you type leaves your browser.
 
