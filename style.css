@@ -1,0 +1,50 @@
+@font-face { font-family: Hand; src: url(font/hand.woff2) format("woff2"); font-display: block; }
+:root { --night: #2b2c39; --ink: #ddd4c0; --dim: #a59e90; --seal: #b0342c; --gold: #dcbc74; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 18px/1.55 Georgia, "Noto Serif", "Times New Roman", serif; -webkit-text-size-adjust: 100%; }
+a { color: var(--gold); text-underline-offset: 3px; }
+header { padding: 22px 32px 0; display: flex; gap: 12px; align-items: center; font: 14px ui-monospace, Consolas, monospace; }
+header a { color: var(--dim); text-decoration: none; }
+.bars { width: 84px; height: 7px; background: linear-gradient(90deg, #c0c0c0 14.3%, #c0c000 0 28.6%, #00c0c0 0 42.9%, #00c000 0 57.1%, #c000c0 0 71.4%, #c00000 0 85.7%, #4040c0 0); }
+main { display: grid; grid-template: "talk picture" auto "answer picture" 1fr / minmax(0, 1fr) minmax(0, 1.08fr); gap: 0 56px; max-width: 1320px; margin: 0 auto; padding: 0 32px 56px; align-items: start; }
+#talk { grid-area: talk; } #answer { grid-area: answer; }
+figure { grid-area: picture; margin: 26px 0 0; position: sticky; top: 20px; }
+canvas { display: block; width: 100%; height: auto; background: #31354a; }
+h1 { font-weight: normal; font-size: clamp(36px, 4.1vw, 60px); line-height: 1.06; letter-spacing: -.02em; margin: 44px 0 18px; }
+#talk > p { max-width: 32em; margin: 0 0 24px; }
+label { display: block; color: var(--dim); font-size: 16px; margin: 0 0 6px; }
+.row { display: flex; gap: 10px; margin: 0 0 14px; }
+input { flex: 1; min-width: 0; font: 22px Georgia, "Noto Serif", serif; color: #f1e9d6; background: #20212c; border: 1px solid #5d5c66; border-radius: 6px; padding: 11px 14px; }
+input:hover { border-color: var(--dim); }
+button { font: 17px Georgia, "Noto Serif", serif; color: var(--ink); background: none; border: 1px solid #5d5c66; border-radius: 6px; padding: 11px 16px; cursor: pointer; }
+button:hover { border-color: var(--ink); }
+button.main { background: var(--seal); border-color: var(--seal); color: #fbf3e2; padding: 11px 24px; font-size: 19px; }
+button.main:hover { background: #c33e35; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+#hints { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+#hints button { border: 0; padding: 5px 0; font-size: 17px; font-style: italic; color: var(--gold); text-decoration: underline; text-decoration-color: #dcbc7466; text-underline-offset: 4px; }
+#hints button:hover { text-decoration-color: var(--gold); }
+#status { min-height: 1.55em; color: var(--dim); font-size: 16px; }
+#status.plain { color: var(--ink); font-size: 18px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
+.small { font-size: 16px; color: var(--dim); margin: 0 0 8px; min-height: 1.55em; }
+#answer h2 { font-weight: normal; font-size: 16px; color: var(--dim); margin: 12px 0 8px; }
+.words { margin: 0; font: 29px/1.1 Hand, "Songti TC", "Noto Serif TC", PMingLiU, serif; }
+.words span { display: inline-flex; flex-direction: column; align-items: center; margin: 0 9px 12px 0; vertical-align: top; }
+.words small { font: 13px/1.25 Georgia, "Noto Serif", serif; color: var(--dim); margin-top: 5px; white-space: nowrap; }
+.words .none { color: #6d6b75; } .words .none small { color: #85828a; }
+.words hr { border: 0; margin: 0; }
+details { margin: 14px 0 0; } summary { cursor: pointer; color: var(--gold); font-size: 16px; }
+#others { list-style: none; margin: 12px 0 0; padding: 0; }
+#others li { padding: 9px 0; border-top: 1px solid #41414d; font-size: 16.5px; line-height: 1.45; }
+#others b { display: block; font: 21px/1.4 Hand, "Songti TC", "Noto Serif TC", PMingLiU, serif; color: var(--ink); }
+#others i { font-style: normal; color: var(--dim); }
+.notes { border-top: 1px solid #45454f; max-width: 1320px; margin: 0 auto; padding: 36px 32px 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px 56px; }
+.notes h2 { font-weight: normal; font-size: 25px; margin: 12px 0 10px; }
+.notes p { font-size: 16.5px; margin: 0 0 13px; color: #c9c0ae; }
+@media (max-width: 860px) {
+  header { padding: 16px 20px 0; } main { grid-template: "talk" auto "picture" auto "answer" auto / minmax(0, 1fr); padding: 0 0 36px; }
+  #talk, #answer { padding: 0 20px; } figure { position: static; margin: 0 0 18px; } h1 { margin: 16px 0 12px; } #talk > p { margin-bottom: 16px; }
+  #hints { gap: 2px 18px; } .notes { padding: 26px 20px 48px; grid-template-columns: minmax(0, 1fr); }
+}
